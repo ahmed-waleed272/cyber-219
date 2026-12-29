@@ -435,7 +435,7 @@ function setSrc(src){
   var rn = document.getElementById('removedNote');
   if(rn) rn.style.display = (src === 'svc') ? 'none' : '';
   document.title = 'مراجعة السايبر — ' + (src === 'svc' ? 'منصة الخدمات' : 'المنهج');
-  renderSrcChips(); renderChips(); renderQ(); window.scrollTo(0,0);
+  renderSrcChips(); renderChips(); renderQ(); renderNoAns(); window.scrollTo(0,0);
 }
 
 function statsFor(l){
