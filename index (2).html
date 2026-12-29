@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>أمن المعلومات — مراجعة نهائية ٢١٩ سؤال</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D9%9B%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f5f9; --card:#ffffff; --ink:#101828; --muted:#5b6577; --line:#e2e7ef;
+  --accent:#0f766e; --accent-soft:#e6f4f1; --ok:#0f9d58; --ok-soft:#e7f7ee;
+  --no:#d93025; --no-soft:#fdecea; --warn:#b26a00; --warn-soft:#fff4e0;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1220; --card:#131c2b; --ink:#e8eef7; --muted:#94a3b8; --line:#243044;
+         --accent:#2dd4bf; --accent-soft:#12312d; --ok:#34d399; --ok-soft:#0f2f24;
+         --no:#f87171; --no-soft:#3a1614; --warn:#fbbf24; --warn-soft:#3a2a08;
+         --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100dvh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px 8px}
+.row1{display:flex;align-items:center;gap:8px}
+.brand{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.brand b{font-size:15.5px;letter-spacing:.1px}
+.brand small{font-size:11.5px;color:var(--muted)}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 10px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.iconbtn.on{background:var(--accent);color:#fff;border-color:transparent}
+.statline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
+.statline .grow{flex:1}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:99px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.chip.on{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);font-weight:600}
+.actionrow{display:flex;align-items:center;gap:6px;margin-top:7px}
+.actionrow .grow{flex:1}
+.actionrow .iconbtn{padding:5px 9px;font-size:11.5px;border-radius:10px}
+.iconbtn.warn{background:var(--no-soft);color:var(--no);border-color:color-mix(in srgb,var(--no) 35%,transparent)}
+.iconbtn.hide{display:none}
+.removednote{padding:2px 14px 10px;text-align:center}
+.linkbtn{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.rmitem{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:var(--card);margin-bottom:7px}
+.rmitem .rn{font-weight:700;font-size:12px;color:var(--muted);min-width:30px}
+.rmitem .rt{flex:1;font-size:12.5px;direction:ltr;text-align:left;color:var(--ink)}
+.rmitem .why{display:block;direction:rtl;text-align:right;color:var(--muted);font-size:11.5px;margin-top:3px}
+main{padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 14px 16px}
+.qhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.num{background:var(--accent);color:#fff;border-radius:9px;padding:2px 9px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.tag{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.tag.sec{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.qen{direction:ltr;text-align:left;font-size:16px;line-height:1.5;margin:0 0 8px;font-weight:600;color:var(--ink)}
+.qar{direction:rtl;text-align:right;font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 14px;padding-inline-start:10px;border-inline-start:3px solid var(--line)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:start;direction:ltr;
+  border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-size:14.5px;line-height:1.45;transition:.15s}
+.opt .ol{flex:0 0 22px;height:22px;border-radius:7px;background:var(--bg);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:1px}
+.opt .ot{flex:1;min-width:0;word-break:break-word}
+.opt:active{transform:scale(.995)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .ol{background:var(--ok);color:#fff;border-color:transparent}
+.opt.no{border-color:var(--no);background:var(--no-soft)}
+.opt.no .ol{background:var(--no);color:#fff;border-color:transparent}
+.opt[disabled]{opacity:.95;cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.65;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.fb.no{background:var(--no-soft);color:var(--no);border:1px solid color-mix(in srgb,var(--no) 30%,transparent)}
+.fb.rev{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.fbt{font-weight:800;font-size:14px}
+.fbv{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin-top:5px}
+.fbl{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.fbx{font-weight:700;color:var(--ink);direction:ltr;text-align:left;font-size:14px;line-height:1.45}
+.fb .ansline{margin-top:6px;color:var(--ink);font-size:13.5px;direction:ltr;text-align:left}
+.fb .arans{color:var(--muted);font-size:13px;margin-top:4px}
+.fb pre{margin:8px 0 0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;line-height:1.55;background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:10px;padding:9px 10px;color:var(--ink);direction:ltr;text-align:left}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--bg);
+  color:var(--ink);font:inherit;font-size:14.5px;outline:none}
+textarea{direction:ltr;text-align:left;min-height:92px;resize:vertical;line-height:1.5}
+input[type=text]{direction:ltr;text-align:left}
+textarea:focus,input[type=text]:focus{border-color:var(--accent)}
+.mini{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.btn{border-radius:11px;padding:9px 14px;font-size:13.5px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+.btn.ghost{color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.bottom{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bottom button{flex:1;border-radius:13px;padding:12px 8px;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--card)}
+.bottom button.primary{background:var(--accent);color:#fff;border-color:transparent}
+.bottom button:disabled{opacity:.45}
+.bottom .finish{background:var(--no);color:#fff;border-color:transparent}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+.sheet.open{display:flex}
+.sheet .shead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.sheet .shead b{flex:1;font-size:15px}
+.sheet .sbody{overflow:auto;padding:12px 14px 30px;flex:1}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px}
+.nums button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 0;font-size:13px;font-weight:600}
+.nums button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.nums button.no{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.nums button.rev{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.nums button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);margin:0 0 12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px}
+.scorecard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--shadow);margin-bottom:14px}
+.scorecard .big{font-size:34px;font-weight:800;color:var(--accent);line-height:1.1;direction:ltr}
+.scorecard .pct{font-size:15px;color:var(--muted);margin-top:4px}
+.scorecard .rows{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:13px;flex-wrap:wrap}
+.scorecard .rows span b{display:block;font-size:17px}
+.secrow{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.secrow b{direction:ltr}
+.secrow .grow{flex:1}
+.revlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.revitem{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--card);text-align:start;width:100%}
+.revitem .rn{font-weight:700;font-size:12px;color:var(--muted);min-width:30px}
+.revitem .rt{flex:1;font-size:12.5px;direction:ltr;text-align:left;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.revitem .rs{font-size:15px}
+.revitem.ok .rs{color:var(--ok)}
+.revitem.no .rs{color:var(--no)}
+.revitem.sk .rs{color:var(--muted)}
+.empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:14px}
+.toast{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none;z-index:50}
+.toast span{background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 14px;font-size:13px;opacity:0;transition:.25s}
+.toast span.show{opacity:.95}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row1">
+    <div class="brand">
+      <b>مراجعة السايبر</b>
+      <small id="subtitle">أمن المعلومات</small>
+    </div>
+    <button id="gridBtn" class="iconbtn">الأسئلة</button>
+    <button id="modeBtn" class="iconbtn">وضع الامتحان</button>
+  </div>
+  <div class="statline">
+    <span id="posLabel">—</span>
+    <span class="grow"></span>
+    <span id="scoreLabel">—</span>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="chips" id="chips"></div>
+  <div class="actionrow" id="actionRow">
+    <span class="grow"></span>
+    <button id="newExamBtn" class="iconbtn">امتحان جديد</button>
+    <button id="resultTopBtn" class="iconbtn hide">النتيجة</button>
+    <button id="finishTopBtn" class="iconbtn warn">إنهاء</button>
+    <button id="resetBtn" class="iconbtn">ابدأ من الأول</button>
+  </div>
+</header>
+
+<main id="main"></main>
+<div class="removednote" id="removedNote" style="display:none">
+  <button id="removedBtn" class="linkbtn">أسئلة مش من المنهج (متشالة)</button>
+</div>
+
+<nav class="bottom" id="bottom">
+  <button id="prevBtn">السابق</button>
+  <button id="revealBtn" class="primary">الإجابة</button>
+  <button id="nextBtn">التالي</button>
+</nav>
+
+<div class="sheet" id="gridSheet">
+  <div class="shead"><b id="gridTitle">كل الأسئلة</b><button class="iconbtn" data-close="gridSheet">إغلاق</button></div>
+  <div class="sbody">
+    <div class="legend">
+      <span><i style="background:var(--ok)"></i>صح</span>
+      <span><i style="background:var(--no)"></i>غلط</span>
+      <span><i style="background:var(--warn)"></i>اتشافت</span>
+      <span><i style="background:var(--line)"></i>لسه</span>
+    </div>
+    <div class="nums" id="nums"></div>
+  </div>
+</div>
+
+<div class="sheet" id="resultSheet">
+  <div class="shead"><b id="resultTitle">النتيجة</b><button class="iconbtn" data-close="resultSheet">إغلاق</button></div>
+  <div class="sbody" id="resultBody"></div>
+</div>
+
+<div class="sheet" id="removedSheet">
+  <div class="shead"><b>أسئلة مش من المنهج (متشالة)</b><button class="iconbtn" data-close="removedSheet">إغلاق</button></div>
+  <div class="sbody" id="removedBody"></div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+
+<script id="qdata" type="application/json">[{"n":1,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Which element of the CIA triad ensures data is only accessed by authorized persons?","ar":"أي عنصر من عناصر مثلث CIA بيضمن إن البيانات ماحدش يوصلها غير الناس المصرّح لها؟","o":[["a","Integrity"],["b","Confidentiality"],["c","Availability"],["d","Privacy"]],"ke":"b) Confidentiality","ka":"","ans":"b"},{"n":4,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Cybersecurity \"Protection\" means:","ar":"الحماية Protection في الأمن السيبراني معناها إيه؟","o":[["a","Restoring data"],["b","Implementing safeguards"],["c","Monitoring"]],"ke":"b) Implementing safeguards","ka":"","ans":"b"},{"n":5,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Data Integrity means:","ar":"سلامة البيانات Data Integrity معناها إيه؟","o":[["a","Data is hidden"],["b","Data is accurate / unaltered"],["c","Data is fast"]],"ke":"b) Data is accurate / unaltered","ka":"","ans":"b"},{"n":7,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Which of these is a digital data type?","ar":"أنهي واحد من دول يعتبر نوع بيانات رقمية؟","o":[["a","Voice"],["b","Video"],["c","Both"]],"ke":"c) Both","ka":"","ans":"c"},{"n":8,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"The goal of a security Policy is to achieve:","ar":"الهدف من سياسة الأمن Security Policy إنها تحقق إيه؟","o":[["a","Profit"],["b","CIA goals"],["c","Faster speed"]],"ke":"b) CIA goals","ka":"","ans":"b"},{"n":9,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"Privacy\" gives users control over:","ar":"الخصوصية Privacy بتدي المستخدم تحكم في إيه؟","o":[["a","Internet speed"],["b","Their collected info"],["c","Hardware"]],"ke":"b) Their collected info","ka":"","ans":"b"},{"n":10,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"System Integrity\" ensures the system is free from:","ar":"سلامة النظام System Integrity بتضمن إن النظام سليم من إيه؟","o":[["a","Slow apps"],["b","Unauthorized manipulation"]],"ke":"b) Unauthorized manipulation","ka":"","ans":"b"},{"n":11,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"Detection\" involves:","ar":"الاكتشاف Detection معناه إيه؟","o":[["a","Restoring data"],["b","Identifying suspicious activity"],["c","Encryption"]],"ke":"b) Identifying suspicious activity","ka":"","ans":"b"},{"n":13,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"A \"Patch\" is designed to:","ar":"الباتش Patch معمول عشان إيه؟","o":[["a","Attack"],["b","Update / Fix / Improve"],["c","Steal"]],"ke":"b) Update / Fix / Improve","ka":"","ans":"b"},{"n":14,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"Data Confidentiality\" prevents info from being:","ar":"سرية البيانات Data Confidentiality بتمنع المعلومات من إيه؟","o":[["a","Deleted"],["b","Available to unauthorized persons"]],"ke":"b) Available to unauthorized persons","ka":"","ans":"b"},{"n":16,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"Authenticity\" ensures that:","ar":"الأصالة Authenticity بتضمن إيه؟","o":[["a","Data is fast"],["b","Users are who they claim to be"],["c","Key is long"]],"ke":"b) Users are who they claim to be","ka":"","ans":"b"},{"n":17,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Cyber security goal (CIA) is achieved through:","ar":"هدف الأمن السيبراني (CIA) بيتحقق عن طريق إيه؟","o":[["a","Policy"],["b","Luck"],["c","Speed"]],"ke":"a) Policy","ka":"","ans":"a"},{"n":18,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"Data Confidentiality\" is violated if:","ar":"سرية البيانات بتتكسر في حالة إيه؟","o":[["a","Data is lost"],["b","Unauthorized person reads data"]],"ke":"b) Unauthorized person reads data","ka":"","ans":"b"},{"n":19,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Which is NOT an \"Asset\"?","ar":"أنهي واحد من دول مش أصل Asset؟","o":[["a","People"],["b","Data"],["c","Virus"]],"ke":"c) Virus","ka":"","ans":"c"},{"n":21,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Cybersecurity protects:","ar":"الأمن السيبراني بيحمي إيه؟","o":[["a","Hardware"],["b","Software"],["c","Both"]],"ke":"c) Both","ka":"","ans":"c"},{"n":22,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"What is Cyber Security?","ar":"إيه هو الأمن السيبراني؟","o":[["a","Security against malware only"],["b","Security against terrorists only"],["c","Security against internal attacks only"],["d","All of the mentioned"]],"ke":"d) All of the mentioned","ka":"","ans":"d"},{"n":23,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Which is an objective of security goals?","ar":"أنهي واحد من دول هدف من أهداف الأمن؟","o":[["a","Confidentiality"],["b","Integrity"],["c","Availability"],["d","All of the above"]],"ke":"d) All of the above","ka":"","ans":"d"},{"n":25,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"The components of cyber security include:","ar":"مكونات الأمن السيبراني بتشمل إيه؟","o":[["a","Protection - Detection - Response - Recovery"],["b","Attack - Defense - Hack - Patch"],["c","Identification - Authentication - Authorization"],["d","Confidentiality - Integrity - Availability"]],"ke":"a) Protection - Detection - Response - Recovery","ka":"","ans":"a"},{"n":26,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"The main goal of the policy?","ar":"الهدف الأساسي من الـ Policy؟","o":[["a","Confidentiality - Integrity - Availability (CIA Triad)"],["b","Authorization - Authentication - Accounting"],["c","Privacy - Anonymity - Pseudonymity"],["d","User - Group - Role"]],"ke":"a) Confidentiality - Integrity - Availability (CIA Triad)","ka":"","ans":"a"},{"n":27,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Who are \"White Hat\" hackers?","ar":"مين هم الهاكرز أصحاب القبعة البيضا؟","o":[["a","Criminals"],["b","Ethical hackers"],["c","Amateurs"]],"ke":"b) Ethical hackers","ka":"","ans":"b"},{"n":28,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Which element is attacked by a Denial of Service (DoS)?","ar":"هجوم حجب الخدمة DoS بيهاجم أنهي عنصر؟","o":[["a","Confidentiality"],["b","Availability"],["c","Integrity"]],"ke":"b) Availability","ka":"","ans":"b"},{"n":29,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"A \"Vulnerability\" is a:","ar":"الثغرة Vulnerability هي إيه؟","o":[["a","Strength"],["b","Flaw / Weakness"],["c","Solution"]],"ke":"b) Flaw / Weakness","ka":"","ans":"b"},{"n":30,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"An internal threat can be:","ar":"التهديد الداخلي ممكن يكون مين؟","o":[["a","A competitor"],["b","A disgruntled employee"],["c","A script kiddie"]],"ke":"b) A disgruntled employee","ka":"","ans":"b"},{"n":32,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"An \"Exploit\" is:","ar":"الاستغلال Exploit هو إيه؟","o":[["a","A flaw"],["b","A code that takes advantage of a flaw"],["c","A fix"]],"ke":"b) A code that takes advantage of a flaw","ka":"","ans":"b"},{"n":33,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Internal threats are dangerous because of:","ar":"التهديدات الداخلية خطيرة بسبب إيه؟","o":[["a","Direct access"],["b","High intelligence"],["c","Fast PCs"]],"ke":"a) Direct access","ka":"","ans":"a"},{"n":34,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Hackers who compromise systems without permission but not for gain are:","ar":"الهاكرز اللي بيخترقوا أنظمة من غير إذن بس مش عشان يكسبوا فلوس هم مين؟","o":[["a","Black"],["b","Gray"],["c","White"]],"ke":"b) Gray","ka":"","ans":"b"},{"n":35,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"A \"Threat\" is a malicious actor seeking to:","ar":"التهديد Threat هو شخص خبيث بيحاول يعمل إيه؟","o":[["a","Protect assets"],["b","Abuse assets"],["c","Fix systems"]],"ke":"b) Abuse assets","ka":"","ans":"b"},{"n":36,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"\"Cyber warfare\" usually involves:","ar":"الحرب السيبرانية Cyber warfare عادةً بيشارك فيها مين؟","o":[["a","Individuals"],["b","Nation-states / Organizations"],["c","Children"]],"ke":"b) Nation-states / Organizations","ka":"","ans":"b"},{"n":37,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"\"Gray Hat\" hackers are:","ar":"الهاكرز أصحاب القبعة الرمادي هم مين؟","o":[["a","Legal"],["b","Between White and Black hats"],["c","Always terrorists"]],"ke":"b) Between White and Black hats","ka":"","ans":"b"},{"n":38,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"\"Infiltration\" can occur via:","ar":"التسلل Infiltration ممكن يحصل عن طريق إيه؟","o":[["a","Malicious email"],["b","Infected USB"],["c","Both"]],"ke":"c) Both","ka":"","ans":"c"},{"n":39,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Which hacker takes advantage of vulnerabilities for political gain?","ar":"أنهي هاكر بيستغل الثغرات عشان مكسب سياسي؟","o":[["a","White hat"],["b","Black hat"]],"ke":"b) Black hat","ka":"","ans":"b"},{"n":40,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"\"Script Kiddies\" are usually:","ar":"الـ Script Kiddies عادةً بيكونوا مين؟","o":[["a","Experts"],["b","Amateurs using existing tools"],["c","Government agents"]],"ke":"b) Amateurs using existing tools","ka":"","ans":"b"},{"n":41,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"A \"Breach\" leads to:","ar":"الاختراق Breach بيؤدي لإيه؟","o":[["a","System improvement"],["b","Data loss / System damage"],["c","Faster network"]],"ke":"b) Data loss / System damage","ka":"","ans":"b"},{"n":42,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"\"Hacktivists\" hack for:","ar":"الهاكتفيست Hacktivists بيخترقوا عشان إيه؟","o":[["a","Money"],["b","Political / Social causes"],["c","Fun"]],"ke":"b) Political / Social causes","ka":"","ans":"b"},{"n":43,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Attempt to steal, spy, damage or destroy computer systems?","ar":"محاولة السرقة أو التجسس أو تدمير أنظمة الكمبيوتر تسمى إيه؟","o":[["a","Cyber-attack"],["b","Cyber-safety"],["c","Digital Policy"],["d","System Maintenance"]],"ke":"a) Cyber-attack","ka":"","ans":"a"},{"n":44,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Nefarious hackers whose main motive is financial profit?","ar":"الهاكرز الأشرار اللي هدفهم الأساسي مكسب مادي؟","o":[["a","White Hat Hackers"],["b","Black Hat Hackers"],["c","Grey Hat Hackers"],["d","Blue Hat Hackers"]],"ke":"b) Black Hat Hackers","ka":"","ans":"b"},{"n":45,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Existence of weakness in a system or network is known as?","ar":"وجود نقطة ضعف في النظام أو الشبكة اسمه إيه؟","o":[["a","Threat"],["b","Attack"],["c","Vulnerability"],["d","Exploit"]],"ke":"c) Vulnerability","ka":"","ans":"c"},{"n":46,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Which of the following is NOT a cybercrime?","ar":"أنهي واحد من دول مش جريمة إلكترونية؟","o":[["a","Phishing"],["b","Ransomware"],["c","Identity Theft"],["d","Firewall"]],"ke":"d) Firewall","ka":"","ans":"d"},{"n":47,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Which of the following is a type of cyber-attack?","ar":"أنهي واحد من دول نوع من أنواع الهجمات الإلكترونية؟","o":[["a","Phishing"],["b","Packet Sniffing"],["c","Password Attack"],["d","All of the above"]],"ke":"d) All of the above","ka":"","ans":"d"},{"n":48,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Which action compromises cyber security?","ar":"أنهي فعل بيهدد أمن النظام السيبراني؟","o":[["a","Risk"],["b","Vulnerability"],["c","Threat"],["d","Defense"]],"ke":"c) Threat","ka":"","ans":"c"},{"n":50,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"…….. capture data for subsequent retransmission.","ar":"…… معناها إن المهاجم بيمسك البيانات ويعيد إرسالها بعدين..","o":[["a","Availability"],["b","Denial of service"],["c","Modification of message"],["d","Replay"]],"ke":"d) Replay","ka":"","ans":"d"},{"n":51,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"…….. pretend to be a different entity.","ar":"…… معناها إن حد بيتظاهر إنه شخص أو جهة تانية..","o":[["a","Masquerade"],["b","Data integrity"],["c","Threat"],["d","Security mechanism"]],"ke":"a) Masquerade","ka":"","ans":"a"},{"n":52,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Which cipher reverses the alphabet (A=Z)?","ar":"أنهي تشفير بيقلب الحروف (A تبقى Z)؟","o":[["a","Caesar"],["b","Atbash"],["c","ROT13"]],"ke":"b) Atbash","ka":"","ans":"b"},{"n":53,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"ROT13 shifts letters by:","ar":"ROT بيزح الحروف بمقدار كام؟","o":[["a","3"],["b","13"],["c","26"]],"ke":"b) 13","ka":"","ans":"b"},{"n":54,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Plaintext is:","ar":"النص الأصلي Plaintext هو إيه؟","o":[["a","Coded message"],["b","Original message"],["c","Secret key"]],"ke":"b) Original message","ka":"","ans":"b"},{"n":55,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"The study of encryption principles is called?","ar":"دراسة مبادئ التشفير اسمها إيه؟","o":[["a","Cryptanalysis"],["b","Cryptography"],["c","Hacking"]],"ke":"b) Cryptography","ka":"","ans":"b"},{"n":56,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"\"Deciphering\" means:","ar":"فك التشفير Deciphering معناه إيه؟","o":[["a","Hiding data"],["b","Recovering plaintext"],["c","Creating a key"]],"ke":"b) Recovering plaintext","ka":"","ans":"b"},{"n":57,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Caesar Cipher is a type of:","ar":"تشفير قيصر Caesar نوعه إيه؟","o":[["a","Substitution"],["b","Transposition"],["c","Hashing"]],"ke":"a) Substitution","ka":"","ans":"a"},{"n":58,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"What is \"Ciphertext\"?","ar":"إيه هو النص المشفّر Ciphertext؟","o":[["a","Original text"],["b","Coded message"],["c","User manual"]],"ke":"b) Coded message","ka":"","ans":"b"},{"n":59,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Vigenere Cipher is:","ar":"تشفير فيجنير Vigenere نوعه إيه؟","o":[["a","Monoalphabetic"],["b","Polyalphabetic"],["c","Transposition"]],"ke":"b) Polyalphabetic","ka":"","ans":"b"},{"n":60,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"In the Latin alphabet, ROT13 is its own:","ar":"13،في الحروف اللاتينية ROT بيعتبر إيه لنفسه؟","o":[["a","Key"],["b","Inverse"],["c","Vulnerability"]],"ke":"b) Inverse","ka":"","ans":"b"},{"n":61,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Which cipher uses a keyword?","ar":"أنهي تشفير بيستخدم كلمة مفتاح keyword؟","o":[["a","Caesar"],["b","Atbash"],["c","Vigenere"]],"ke":"c) Vigenere","ka":"","ans":"c"},{"n":62,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Vigenere table is a set of:","ar":"جدول فيجنير عبارة عن مجموعة إيه؟","o":[["a","26 Caesar ciphers"],["b","10 Atbash ciphers"],["c","Hash functions"]],"ke":"a) 26 Caesar ciphers","ka":"","ans":"a"},{"n":63,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Which is NOT a substitution cipher?","ar":"أنهي واحد مش تشفير استبدال substitution؟","o":[["a","Caesar"],["b","Hill"],["c","Transposition Matrix"]],"ke":"c) Transposition Matrix","ka":"","ans":"c"},{"n":64,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Substitution replaces letters, while Transposition:","ar":"الاستبدال بيغيّر الحروف، أما التبديل Transposition بيعمل إيه؟","o":[["a","Deletes them"],["b","Rearranges them"]],"ke":"b) Rearranges them","ka":"","ans":"b"},{"n":65,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Which cipher uses 2x2 or 3x3 matrices?","ar":"2 أنهي تشفير بيستخدم مصفوفات × 3 أو2 × 3؟","o":[["a","Vigenere"],["b","Hill"],["c","Atbash"]],"ke":"b) Hill","ka":"","ans":"b"},{"n":66,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"A \"Product System\" combines:","ar":"النظام المركّب Product System بيجمع إيه؟","o":[["a","Math & Logic"],["b","Substitution & Transposition"],["c","Hashing"]],"ke":"b) Substitution & Transposition","ka":"","ans":"b"},{"n":67,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Which is a \"Polygram\" cipher?","ar":"أنهي واحد تشفير بوليجْرام Polygram؟","o":[["a","Playfair"],["b","Caesar"],["c","ROT13"]],"ke":"a) Playfair","ka":"","ans":"a"},{"n":68,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"If Vigenere key length is 1, it is equal to:","ar":"لو طول مفتاح فيجنير =، يبقى بيساوي إيه؟1","o":[["a","Atbash"],["b","Caesar"],["c","Modern encryption"]],"ke":"b) Caesar","ka":"","ans":"b"},{"n":69,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"In Atbash, the word \"NLMVB\" means:","ar":"في تشفير Atbash، كلمة NLMVB معناها إيه؟","o":[["a","MONEY"],["b","HONEY"],["c","CANDY"]],"ke":"a) MONEY","ka":"","ans":"a"},{"n":70,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"The Vigenere table has how many rows/columns?","ar":"جدول فيجنير فيه كام صف وعمود؟","o":[["a","10x10"],["b","26x26"],["c","50x50"]],"ke":"b) 26x26","ka":"","ans":"b"},{"n":71,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Which cipher was used for the Hebrew alphabet originally?","ar":"أنهي تشفير اتستخدم أصلاً مع الأبجدية العبرية؟","o":[["a","Caesar"],["b","Atbash"],["c","ROT13"]],"ke":"b) Atbash","ka":"","ans":"b"},{"n":72,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"\"Homophonic Substitution\" is a type of:","ar":"الاستبدال المتجانس Homophonic Substitution نوع من إيه؟","o":[["a","Transposition"],["b","Substitution"],["c","Hashing"]],"ke":"b) Substitution","ka":"","ans":"b"},{"n":73,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"Vigenere Cipher \"Key\" determines:","ar":"مفتاح تشفير فيجنير بيحدد إيه؟","o":[["a","Speed"],["b","Which monoalphabetic rule is used"],["c","The Hashing"]],"ke":"b) Which monoalphabetic rule is used","ka":"","ans":"b"},{"n":74,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"If Key = 26 in Caesar, the ciphertext is:","ar":"لو المفتاح في قيصر =، النص المشفّر يبقى إيه؟26","o":[["a","Same as plaintext"],["b","Reversed"],["c","Numbers"]],"ke":"a) Same as plaintext","ka":"","ans":"a"},{"n":75,"s":"A","t":"مقدمة في التشفير ومصطلحاته","en":"…….. Performs substitutions, transformations on plaintext.","ar":"…… بينفّذ عمليات استبدال وتحويل على النص الأصلي..","o":[["a","substitution"],["b","Encryption Algorithm"],["c","Confidentiality"],["d","Threat"]],"ke":"b) Encryption Algorithm","ka":"","ans":"b"},{"n":76,"s":"A","t":"الشبكات والجدران النارية","en":"Which of the following is NOT a software firewall?","ar":"أنهي واحد من دول مش جدار حماية برمجي؟","o":[["a","Windows Firewall"],["b","Comodo Firewall"],["c","ZoneAlarm"],["d","Linksys Firewall"]],"ke":"d) Linksys Firewall","ka":"","ans":"d"},{"n":79,"s":"A","t":"الشبكات والجدران النارية","en":"…….. is securing a network from intruders, whether attackers or malware.","ar":"…… معناها تأمين الشبكة من المتسللين، سواء هاكرز أو برمجيات خبيثة..","o":[["a","End-user Education"],["b","Network Security"],["c","Threat"],["d","Attack"]],"ke":"b) Network Security","ka":"","ans":"b"},{"n":80,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"………….. is the protection provided to a system in order to attain the integrity, availability, and confidentiality of information system resources.","ar":"………… هي الحماية اللي بتتقدم للنظام عشان نحقق سلامة وتوافر وسرية موارد نظام المعلومات..","o":[],"ke":"Computer Security","ka":"","ans":"Computer Security"},{"n":81,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"In …………., confidential information is not made available to unauthorized persons.","ar":"في …………، المعلومات السرية مابتتبقاش متاحة للناس غير المصرّح لها.","o":[],"ke":"Data Confidentiality","ka":"","ans":"Data Confidentiality"},{"n":82,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"In …………., users control what information related to them is collected and stored.","ar":"في …………، المستخدم هو اللي بيتحكم في إيه المعلومات اللي بتتجمع عنه وبتتخزن.","o":[],"ke":"Privacy","ka":"","ans":"Privacy"},{"n":83,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"In …………., information and programs are changed in an authorized manner.","ar":"في …………، المعلومات والبرامج مابتتغيّرش غير بطريقة مصرّح بها.","o":[],"ke":"Data Integrity","ka":"","ans":"Data Integrity"},{"n":84,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"In …………., system performs its function free from unauthorized manipulation.","ar":"في …………، النظام بيأدي وظيفته من غير أي تلاعب غير مصرّح به.","o":[],"ke":"System Integrity","ka":"","ans":"System Integrity"},{"n":85,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"In …………., systems work on time and service is provided to authorized users.","ar":"في …………، الأنظمة شغالة في وقتها والخدمة متاحة للمستخدمين المصرّح لهم.","o":[],"ke":"Availability","ka":"","ans":"Availability"},{"n":86,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"A process designed to detect, prevent, or recover from a security attack is …………","ar":"العملية المصممة عشان تكتشف أو تمنع أو تتعافى من هجوم أمني اسمها …………","o":[],"ke":"Security Mechanism","ka":"","ans":"Security Mechanism"},{"n":87,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"………… is a processing that enhances security of data processing systems and information transfers.","ar":"………… هي خدمة أو معالجة بتزوّد أمان أنظمة معالجة البيانات ونقل المعلومات","o":[],"ke":"Security Service","ka":"","ans":"Security Service"},{"n":88,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"………… is a potential for violation of system security.","ar":"………… هو احتمال حدوث خرق لأمن النظام","o":[],"ke":"Threat","ka":"","ans":"Threat"},{"n":89,"s":"B","t":"المفاهيم الأساسية وأمن المعلومات","en":"Any action that causes danger to the security of information is …………","ar":"أي فعل بيسبب خطر على أمن المعلومات اسمه …………","o":[],"ke":"Security Attack","ka":"","ans":"Security Attack"},{"n":90,"s":"B","t":"التهديدات والهجمات","en":"………… attacks are difficult to detect because they do not change the data.","ar":"هجمات ………… صعب اكتشافها لأنها مابتغيّرش البيانات.","o":[],"ke":"Passive","ka":"","ans":"Passive"},{"n":91,"s":"B","t":"التهديدات والهجمات","en":"The unauthorized reading of a message and traffic analysis are ………… attacks.","ar":"قراءة رسالة من غير تصريح وتحليل حركة المرور الاتنين هجمات …………","o":[],"ke":"Passive","ka":"","ans":"Passive"},{"n":92,"s":"B","t":"التهديدات والهجمات","en":"Modification of messages or files, and denial of service are ………… attacks.","ar":"تعديل الرسائل أو الملفات وحجب الخدمة هجمات …………","o":[],"ke":"Active","ka":"","ans":"Active"},{"n":93,"s":"B","t":"التهديدات والهجمات","en":"In …………, someone pretends to be a different entity.","ar":"في …………، حد بيتظاهر إنه جهة أو شخص تاني.","o":[],"ke":"Masquerade","ka":"","ans":"Masquerade"},{"n":94,"s":"B","t":"التهديدات والهجمات","en":"In …………, data is captured for retransmission.","ar":"في …………، البيانات بتتمسك عشان تتبعت تاني بعدين.","o":[],"ke":"Replay","ka":"","ans":"Replay"},{"n":95,"s":"B","t":"التهديدات والهجمات","en":"………… is a disruption of the network by disabling or overloading it.","ar":"………… هو تعطيل للشبكة عن طريق إنك تعطّلها أو تحمّلها زيادة عن طاقتها","o":[],"ke":"Denial of Service","ka":"","ans":"Denial of Service"},{"n":96,"s":"B","t":"التهديدات والهجمات","en":"In ………… some portion of a legitimate message is changed.","ar":"في ………… جزء من رسالة سليمة بيتغيّر.","o":[],"ke":"Modification of Message","ka":"","ans":"Modification of Message"},{"n":97,"s":"B","t":"أنواع الأمن","en":"………… is the practice of defending computers, servers, mobile devices, electronic systems, networks, and data from malicious attacks.","ar":"………… هي ممارسة حماية الكمبيوترات والسيرفرات والموبايلات والأنظمة الإلكترونية والشبكات والبيانات من الهجمات الخبيثة","o":[],"ke":"Cyber Security","ka":"","ans":"Cyber Security"},{"n":98,"s":"B","t":"أنواع الأمن","en":"………… is securing a computer network from attackers or malware.","ar":"………… هو تأمين شبكة الكمبيوتر من المهاجمين أو البرمجيات الخبيثة","o":[],"ke":"Network Security","ka":"","ans":"Network Security"},{"n":99,"s":"B","t":"أنواع الأمن","en":"………… focuses on keeping software and devices free of threats.","ar":"………… بتركّز على إن البرامج والأجهزة تفضل بعيدة عن التهديدات","o":[],"ke":"Application Security","ka":"","ans":"Application Security"},{"n":100,"s":"B","t":"أنواع الأمن","en":"………… protects the integrity and privacy of data.","ar":"………… بتحمي سلامة وخصوصية البيانات","o":[],"ke":"Information Security","ka":"","ans":"Information Security"},{"n":101,"s":"B","t":"أنواع الأمن","en":"The processes and decisions for handling and protecting data is …………","ar":"العمليات والقرارات الخاصة بالتعامل مع البيانات وحمايتها اسمها …………","o":[],"ke":"Operational Security","ka":"","ans":"Operational Security"},{"n":102,"s":"B","t":"أنواع الأمن","en":"How an organization responds to the loss of operations/data is …………","ar":"طريقة رد المؤسسة على فقدان العمليات أو البيانات اسمها …………","o":[],"ke":"Disaster Recovery","ka":"","ans":"Disaster Recovery"},{"n":103,"s":"B","t":"مصطلحات التشفير","en":"In ………… both sender and receiver use the same key.","ar":"في ………… المرسل والمستقبل بيستخدموا نفس المفتاح.","o":[],"ke":"Symmetric Encryption","ka":"","ans":"Symmetric Encryption"},{"n":104,"s":"B","t":"مصطلحات التشفير","en":"………… has other names like Classical / Conventional / Single-key encryption.","ar":"………… ليها أسماء تانية زي Classical / Conventional / Single-key encryption","o":[],"ke":"Symmetric Encryption","ka":"","ans":"Symmetric Encryption"},{"n":105,"s":"B","t":"مصطلحات التشفير","en":"In ………… sender and receiver use different keys.","ar":"في ………… المرسل والمستقبل بيستخدموا مفاتيح مختلفة.","o":[],"ke":"Asymmetric Encryption","ka":"","ans":"Asymmetric Encryption"},{"n":106,"s":"B","t":"مصطلحات التشفير","en":"In …………, each element of plaintext is mapped to another element.","ar":"في ………… كل عنصر من النص الأصلي بيتحوّل لعنصر تاني.","o":[],"ke":"Substitution","ka":"","ans":"Substitution"},{"n":107,"s":"B","t":"مصطلحات التشفير","en":"In …………, plaintext elements are rearranged.","ar":"في ………… عناصر النص الأصلي بيتغيّر ترتيبها.","o":[],"ke":"Transposition","ka":"","ans":"Transposition"},{"n":108,"s":"B","t":"البرمجيات الخبيثة","en":"………… is software inserted in a system for an unsafe purpose.","ar":"………… هو برنامج بيتحط في النظام لغرض غير آمن","o":[],"ke":"Malicious Software (Malware)","ka":"","ans":"Malicious Software (Malware)"},{"n":109,"s":"B","t":"البرمجيات الخبيثة","en":"………… is software that infects other programs by modifying them.","ar":"………… هو برنامج بيصيب البرامج التانية عن طريق إنه يعدّل فيها","o":[],"ke":"A Virus","ka":"","ans":"A Virus"},{"n":110,"s":"B","t":"البرمجيات الخبيثة","en":"………… is a program that replicates itself and sends copies over network connections.","ar":"………… هو برنامج بيكرّر نفسه ويبعت نسخ منه على الشبكة","o":[],"ke":"A Worm","ka":"","ans":"A Worm"},{"n":111,"s":"B","t":"البرمجيات الخبيثة","en":"………… is a secret entry point into a program that allows attackers to break in.","ar":"………… هي مدخل سري في البرنامج بيسمح للمهاجمين إنهم يدخلوا","o":[],"ke":"Backdoor (Trapdoor)","ka":"","ans":"Backdoor (Trapdoor)"},{"n":112,"s":"B","t":"البرمجيات الخبيثة","en":"………… is discovered by the presence/absence of some files.","ar":"………… بتتكشف بوجود أو غياب ملفات معيّنة","o":[],"ke":"Logic Bomb","ka":"","ans":"Logic Bomb"},{"n":113,"s":"B","t":"البرمجيات الخبيثة","en":"………… is used to propagate a virus/worm or destroy data.","ar":"………… بيتستخدم عشان ينشر فيروس أو دودة أو يدمّر بيانات","o":[],"ke":"Trojan Horse","ka":"","ans":"Trojan Horse"},{"n":114,"s":"B","t":"البرمجيات الخبيثة","en":"………… is a program that takes over another networked computer to attack indirectly.","ar":"………… هو برنامج بيسيطر على جهاز تاني على الشبكة عشان يهجم بشكل غير مباشر","o":[],"ke":"Zombie","ka":"","ans":"Zombie"},{"n":115,"s":"B","t":"البرمجيات الخبيثة","en":"………… is activated by some events, such as a date, a program, or a file.","ar":"………… بيتنشّط بحدث معيّن، زي تاريخ أو برنامج أو ملف","o":[],"ke":"Dormant Phase","ka":"","ans":"Dormant Phase"},{"n":116,"s":"C","t":"المفاهيم الأساسية وأمن المعلومات","en":"Computer Security is the protection of the integrity, availability, and confidentiality of an information system.","ar":"أمن الحاسوب هو حماية سلامة وتوافر وسرية نظام المعلومات.","o":[],"ke":"True","ka":"","ans":"True"},{"n":117,"s":"C","t":"المفاهيم الأساسية وأمن المعلومات","en":"Attacks are threats carried out.","ar":"الهجمات هي تهديدات اتنفذت فعلًا.","o":[],"ke":"True","ka":"","ans":"True"},{"n":118,"s":"C","t":"المفاهيم الأساسية وأمن المعلومات","en":"In Availability, information is changed only in an authorized manner.","ar":"في التوافر Availability، المعلومات بتتغيّر بس بطريقة مصرّح بها.","o":[],"ke":"False","ka":"الوصف ده بتاع سلامة البيانات Data Integrity التوافر معناه إن النظام والخدمة متاحين وقت الحاجة، ومالوش علاقة بتعديل المعلومات بطريقة مصرّح بها.","ans":"False"},{"n":119,"s":"C","t":"المفاهيم الأساسية وأمن المعلومات","en":"Data security means private communication in a public world.","ar":"أمن البيانات معناه إن الاتصال يبقى سري في عالم مفتوح للكل.","o":[],"ke":"True","ka":"","ans":"True"},{"n":120,"s":"C","t":"المفاهيم الأساسية وأمن المعلومات","en":"A Patch is a set of changes to a system program or its supporting data designed to update or fix it.","ar":"الباتش Patch هو مجموعة تغييرات في برنامج النظام أو بياناته المصاحبة عشان تحدّثه أو تصلّحه.","o":[],"ke":"True","ka":"","ans":"True"},{"n":121,"s":"C","t":"التهديدات والهجمات","en":"Active attacks are difficult to detect because they do not change the data.","ar":"الهجمات النشطة صعب اكتشافها لأنها مابتغيّرش البيانات.","o":[],"ke":"False","ka":"بالعكس: الهجمات النشطة بتغيّر البيانات أو سلوك النظام، واللي صعب اكتشافها هي الهجمات السلبية لأنها بس بتسمع.","ans":"False"},{"n":122,"s":"C","t":"التهديدات والهجمات","en":"Denial of service is a disruption of the network by disabling or overloading it.","ar":"حجب الخدمة هو تعطيل الشبكة عن طريق إنك تعطّلها أو تحمّلها زيادة.","o":[],"ke":"True","ka":"","ans":"True"},{"n":123,"s":"C","t":"التشفير","en":"Symmetric encryption: both sender and receiver use different keys.","ar":"التشفير المتماثل: المرسل والمستقبل بيستخدموا مفاتيح مختلفة.","o":[],"ke":"False","ka":"في التشفير المتماثل الاتنين بيستخدموا نفس المفتاح السري؛ اللي بيستخدم مفتاحين مختلفين هو التشفير غير المتماثل.","ans":"False"},{"n":124,"s":"C","t":"الشبكات والجدران النارية","en":"Firewalls protect against unauthorized access to a network.","ar":"الجدران النارية بتحمي من الوصول غير المصرّح به للشبكة.","o":[],"ke":"True","ka":"","ans":"True"},{"n":125,"s":"C","t":"الشبكات والجدران النارية","en":"Firewalls can prevent ALL types of cyber-attacks.","ar":"الجدران النارية بتقدر تمنع كل أنواع الهجمات الإلكترونية.","o":[],"ke":"False","ka":"مابتقدرش تمنع كل حاجة، زي الهجمات اللي جاية من جوّه أو التصيّد عبر الإيميل المسموح بيه.","ans":"False"},{"n":126,"s":"C","t":"الشبكات والجدران النارية","en":"Antivirus software cannot scan or kill all viruses.","ar":"مضاد الفيروسات مابيقدرش يفحص أو يقتل كل الفيروسات.","o":[],"ke":"True","ka":"بسبب الفيروسات الجديدة اللي لسه ماتكشفتش (Zero-day)","ans":"True"},{"n":127,"s":"C","t":"الشبكات والجدران النارية","en":"Firewalls are software-based only.","ar":"الجدران النارية كلها برمجية بس.","o":[],"ke":"False","ka":"في منها أجهزة Hardware وفي منها برمجيات Software","ans":"False"},{"n":128,"s":"C","t":"الشبكات والجدران النارية","en":"Antivirus software consists of: scanners, virus signature database, and virtual machine (VM).","ar":"مضاد الفيروسات بيتكوّن من: ماسحات، وقاعدة بيانات تواقيع الفيروسات، وجهاز افتراضي (VM)","o":[],"ke":"True","ka":"","ans":"True"},{"n":129,"s":"C","t":"الشبكات والجدران النارية","en":"Firewalls can be configured to block specific incoming and outgoing traffic based on predefined rules.","ar":"الجدران النارية ممكن تظبطها إنها تمنع حركة داخلة أو خارجة معيّنة بناءً على قواعد محددة مسبقًا.","o":[],"ke":"True","ka":"","ans":"True"},{"n":130,"s":"D","t":"تشفير قيصر Caesar","en":"Encrypt \"DOG\" using Caesar Cipher (Key = 1).","ar":"شفّر كلمة DOG 1 بتشفير قيصر بمفتاح.","o":[],"ke":"EPH\n(D→E, O→P, G→H)","ka":"","ans":"EPH\n(D→E, O→P, G→H)"},{"n":131,"s":"D","t":"تشفير قيصر Caesar","en":"Encrypt \"HELLO\" using Caesar Cipher (Key = 3).","ar":"شفّر كلمة HELLO 3 بتشفير قيصر بمفتاح.","o":[],"ke":"KHOOR\n(H→K, E→H, L→O, L→O, O→R)","ka":"","ans":"KHOOR\n(H→K, E→H, L→O, L→O, O→R)"},{"n":132,"s":"D","t":"تشفير قيصر Caesar","en":"Decrypt \"IFMMP\" using Caesar Cipher (Key = 1).","ar":"فك تشفير IFMMP 1 بتشفير قيصر بمفتاح.","o":[],"ke":"HELLO\n(I→H, F→E, M→L, M→L, P→O)","ka":"","ans":"HELLO\n(I→H, F→E, M→L, M→L, P→O)"},{"n":133,"s":"D","t":"تشفير قيصر Caesar","en":"If the Caesar Key is 5, what is \"D\"?","ar":"لو مفتاح قيصر =، الحرف5 D يتحول لإيه؟","o":[],"ke":"I","ka":"الحرف D لأن3 ترتيبه (A، ولو زوّدنا عليه0 ترتيبها)، واللي هو الحرف8 يبقى الترتيب5 I","ans":"I"},{"n":134,"s":"D","t":"تشفير قيصر Caesar","en":"Encrypt \"HI\" using Caesar Cipher (Key = 2).","ar":"شفّر HI 2 بتشفير قيصر بمفتاح.","o":[],"ke":"JK\n(H→J, I→K)","ka":"","ans":"JK\n(H→J, I→K)"},{"n":135,"s":"D","t":"تشفير قيصر Caesar","en":"If Ciphertext is \"D\" and Plaintext is \"A\", find the Caesar Key.","ar":"لو النص المشفّر D والنص الأصلي A، المفتاح كام؟","o":[],"ke":"3","ka":"النص المشفّر D، والنص الأصلي3 ترتيبه A 3، فالإزاحة0 ترتيبه.","ans":"3"},{"n":136,"s":"D","t":"تشفير قيصر Caesar","en":"Encrypt \"B\" with Caesar Cipher (Key = 10).","ar":"شفّر الحرف B 10 بتشفير قيصر بمفتاح.","o":[],"ke":"L","ka":"الحرف B، واللي هو الحرف11 يبقى الترتيب10، ولو زوّدنا عليه1 ترتيبه L","ans":"L"},{"n":137,"s":"D","t":"تشفير قيصر Caesar","en":"Using Caesar Cipher, encrypt the statement \"INFORMATION TECHNOLOGY\" using key = 3.","ar":"استخدم تشفير قيصر لشفّر جملة INFORMATION TECHNOLOGY 3 بمفتاح.","o":[],"ke":"LQIRUPDWLRQ WHFKQRORJB\nI→L, N→Q, F→I, O→R, R→U, M→P, A→D, T→W, I→L, O→R, N→Q / T→W, E→H, C→F, H→K, N→Q, O→R,\nL→O, O→R, G→J, Y→B","ka":"","ans":"LQIRUPDWLRQ WHFKQRORJB\nI→L, N→Q, F→I, O→R, R→U, M→P, A→D, T→W, I→L, O→R, N→Q / T→W, E→H, C→F, H→K, N→Q, O→R,\nL→O, O→R, G→J, Y→B"},{"n":138,"s":"D","t":"تشفير قيصر Caesar","en":"Using the Caesar Cipher scheme, encrypt \"King Saud University\" using the key 3.","ar":"بتشفير قيصر، شفّر King Saud University 3 بمفتاح.","o":[],"ke":"NLQJ VDXG XQLYHUVLWB","ka":"","ans":"NLQJ VDXG XQLYHUVLWB"},{"n":139,"s":"D","t":"تشفير قيصر Caesar","en":"Encrypt \"THIS IS AN EXERCISE\" using a shift cipher with a key of 20.","ar":"شفّر THIS IS AN EXERCISE 20 بتشفير الإزاحة بمفتاح.","o":[],"ke":"NBCM CM UH YRYLWCMY\n(T−6=N, H−6=B, I−6=C …)","ka":"حروف لورا6 معناها رجوع20 الإزاحة.","ans":"NBCM CM UH YRYLWCMY\n(T−6=N, H−6=B, I−6=C …)"},{"n":140,"s":"D","t":"تشفير قيصر Caesar","en":"Decrypt \"PHHW PH DIWHU WKH WRJD SDUWB\" (Caesar Shift = 3).","ar":"فك تشفير PHHW PH DIWHU WKH WRJD SDUWB (إزاحة قيصر =)","o":[],"ke":"MEET ME AFTER THE TOGA PARTY","ka":"","ans":"MEET ME AFTER THE TOGA PARTY"},{"n":141,"s":"D","t":"تشفير Atbash","en":"Encrypt \"CYBER\" using Atbash Cipher.","ar":"شفّر CYBER بتشفير Atbash","o":[],"ke":"XBYVI\n(C→X, Y→B, B→Y, E→V, R→I)","ka":"","ans":"XBYVI\n(C→X, Y→B, B→Y, E→V, R→I)"},{"n":142,"s":"D","t":"تشفير Atbash","en":"Encrypt \"ME\" using Atbash.","ar":"شفّر ME بتشفير Atbash","o":[],"ke":"NV\n(M→N, E→V)","ka":"","ans":"NV\n(M→N, E→V)"},{"n":143,"s":"D","t":"تشفير Atbash","en":"Encrypt \"ACE\" using Atbash.","ar":"شفّر ACE بتشفير Atbash","o":[],"ke":"ZXV\n(A→Z, C→X, E→V)","ka":"","ans":"ZXV\n(A→Z, C→X, E→V)"},{"n":144,"s":"D","t":"تشفير Atbash","en":"What is the Atbash of \"ZOO\"?","ar":"إيه نتيجة Atbash لكلمة ZOO؟","o":[],"ke":"ALL\n(Z→A, O→L, O→L)","ka":"","ans":"ALL\n(Z→A, O→L, O→L)"},{"n":145,"s":"D","t":"تشفير Atbash","en":"Encrypt \"KING\" using Atbash.","ar":"شفّر KING بتشفير Atbash","o":[],"ke":"PRMT\n(K→P, I→R, N→M, G→T)","ka":"","ans":"PRMT\n(K→P, I→R, N→M, G→T)"},{"n":146,"s":"D","t":"تشفير Atbash","en":"Decrypt \"GSV\" using Atbash.","ar":"فك تشفير GSV بتشفير Atbash","o":[],"ke":"THE\n(G→T, S→H, V→E)","ka":"","ans":"THE\n(G→T, S→H, V→E)"},{"n":147,"s":"D","t":"تشفير Atbash","en":"Encrypt \"EXIT\" using Atbash.","ar":"شفّر EXIT بتشفير Atbash","o":[],"ke":"VCRG\n(E→V, X→C, I→R, T→G)","ka":"","ans":"VCRG\n(E→V, X→C, I→R, T→G)"},{"n":148,"s":"D","t":"تشفير Atbash","en":"What is the Atbash of \"M\" and \"N\"?","ar":"إيه نتيجة Atbash للحرفين M و N؟","o":[],"ke":"M → N and N → M","ka":"","ans":"M → N and N → M"},{"n":149,"s":"D","t":"تشفير Atbash","en":"Decode \"OLX\" using Atbash.","ar":"فك تشفير OLX بتشفير Atbash","o":[],"ke":"LOC\n(O→L, L→O, X→C)","ka":"","ans":"LOC\n(O→L, L→O, X→C)"},{"n":150,"s":"D","t":"تشفير Atbash","en":"Encrypt \"ART\" using Atbash.","ar":"شفّر ART بتشفير Atbash","o":[],"ke":"ZIG\n(A→Z, R→I, T→G)","ka":"","ans":"ZIG\n(A→Z, R→I, T→G)"},{"n":151,"s":"D","t":"تشفير ROT13","en":"Decrypt the ROT13 word: \"URYYB\".","ar":"13 فك تشفير كلمة ROT: الآتية URYYB","o":[],"ke":"HELLO\n(U→H, R→E, Y→L, Y→L, B→O)","ka":"","ans":"HELLO\n(U→H, R→E, Y→L, Y→L, B→O)"},{"n":152,"s":"D","t":"تشفير ROT13","en":"Encrypt \"AM\" using ROT13.","ar":"شفّر AM 13 بتشفير ROT","o":[],"ke":"NZ\n(A→N, M→Z)","ka":"","ans":"NZ\n(A→N, M→Z)"},{"n":153,"s":"D","t":"تشفير ROT13","en":"Encrypt \"GO\" using ROT13.","ar":"شفّر GO 13 بتشفير ROT","o":[],"ke":"TB\n(G→T, O→B)","ka":"","ans":"TB\n(G→T, O→B)"},{"n":154,"s":"D","t":"تشفير ROT13","en":"What is the ROT13 of the Atbash of the letter \"A\"?","ar":"13 إيه نتيجة ROT على ناتج Atbash للحرف A؟","o":[],"ke":"M\nAtbash(A) = Z, then ROT13(Z) = M","ka":"","ans":"M\nAtbash(A) = Z, then ROT13(Z) = M"},{"n":155,"s":"D","t":"تشفير ROT13","en":"If you encrypt a word with ROT13 twice, what happens?","ar":"13 لو شفّرت كلمة بـ ROT مرتين، بيحصل إيه؟","o":[],"ke":"You get the original word back (ROT13 is its own inverse).","ka":"","ans":"You get the original word back (ROT13 is its own inverse)."},{"n":156,"s":"D","t":"تشفير فيجنير Vigenere","en":"Encrypt \"BOY\" using Vigenere with Key \"A\". (Hint: Key A = Shift 0)","ar":"شفّر BOY بتشفير فيجنير بمفتاح A (مفتاح A = إزاحة)","o":[],"ke":"BOY\n(B+0=B, O+0=O, Y+0=Y)","ka":"","ans":"BOY\n(B+0=B, O+0=O, Y+0=Y)"},{"n":157,"s":"D","t":"تشفير فيجنير Vigenere","en":"Encrypt \"CAT\" using Vigenere with Key \"B\" (Key B = Shift 1).","ar":"شفّر CAT بتشفير فيجنير بمفتاح B (مفتاح B = إزاحة)","o":[],"ke":"DBU\n(C+1=D, A+1=B, T+1=U)","ka":"","ans":"DBU\n(C+1=D, A+1=B, T+1=U)"},{"n":158,"s":"D","t":"تشفير فيجنير Vigenere","en":"Use Vigenere to encrypt \"WAR\" with Key \"SUN\". (Find the first letter.)","ar":"استخدم فيجنير لشفّر WAR بمفتاح SUN) (المطلوب أول حرف بس","o":[],"ke":"O","ka":"الحرف W والحرف22 ترتيبه S وهو ترتيب الحرف14 يبقى26، وبعد ما نطرح40، والمجموع18 ترتيبه O","ans":"O"},{"n":159,"s":"D","t":"تشفير فيجنير Vigenere","en":"Encrypt \"VINE\" using Vigenere with Key \"KEY\".","ar":"شفّر VINE بتشفير فيجنير بمفتاح KEY","o":[],"ke":"FMLO\n(V+K=F, I+E=M, N+Y=L, E+K=O)","ka":"","ans":"FMLO\n(V+K=F, I+E=M, N+Y=L, E+K=O)"},{"n":160,"s":"D","t":"تشفير فيجنير Vigenere","en":"Encrypt \"JET\" using Vigenere with Key \"BIG\". Find the ciphertext.","ar":"شفّر JET بتشفير فيجنير بمفتاح BIG وهات النص المشفّر.","o":[],"ke":"KMZ\n(J+B=K, E+I=M, T+G=Z)","ka":"","ans":"KMZ\n(J+B=K, E+I=M, T+G=Z)"},{"n":161,"s":"D","t":"تشفير فيجنير Vigenere","en":"Encrypt \"congratulation\" using the Vigenere cipher with the key \"ksu\".","ar":"شفّر congratulation بتشفير فيجنير بمفتاح ksu","o":[],"ke":"MGHQJUDMFKLCYF\n(key repeated: ksuksuksuksuks)","ka":"المفتاح بيتكرر على طول النص.","ans":"MGHQJUDMFKLCYF\n(key repeated: ksuksuksuksuks)"},{"n":162,"s":"D","t":"تشفير فيجنير Vigenere","en":"Encrypt by Full Vigenere Cipher (Autokey): plaintext \"wearediscoveredsaveyourself\" with key \"deceptivewearediscoveredsav\".","ar":"شفّر بالنص المفتوح Full Vigenere)Autokey(: النص الأصلي wearediscoveredsaveyourself والمفتاح","o":[],"ke":"ZICVTWQNGKZEIIGASXSTSLVVWLA","ka":"","ans":"ZICVTWQNGKZEIIGASXSTSLVVWLA"},{"n":163,"s":"D","t":"تشفير Playfair","en":"Encrypt \"UNIVERSITY\" using the Playfair Cipher with key \"FACULTY\".","ar":"شفّر UNIVERSITY بتشفير Playfair بمفتاح FACULTY","o":[],"ke":"FQ HW MZ WG YB\nMatrix:\nF A C U L\nT Y B D E\nG H I/J K M\nN O P Q R\nS V W X Z\nUN → FQ, IV → HW, ER → MZ, SI → WG, TY → YB","ka":"","ans":"FQ HW MZ WG YB\nMatrix:\nF A C U L\nT Y B D E\nG H I/J K M\nN O P Q R\nS V W X Z\nUN → FQ, IV → HW, ER → MZ, SI → WG, TY → YB"},{"n":164,"s":"D","t":"تشفير Playfair","en":"Using the Playfair cipher with the word \"problems\", encrypt the statement \"She went to store\". Show all steps.","ar":"بتشفير Playfair بكلمة problems، شفّر جملة She went to store، ووضّح كل الخطوات.","o":[],"ke":"AG MV MK QY QB AQ BO SV\nMatrix:\nP R O B L\nE M S A C\nD F G H I/J\nK N Q T U\nV W X Y Z\nSH EW EN TX TO ST OR EX → AG MV MK QY QB AQ BO SV","ka":"","ans":"AG MV MK QY QB AQ BO SV\nMatrix:\nP R O B L\nE M S A C\nD F G H I/J\nK N Q T U\nV W X Y Z\nSH EW EN TX TO ST OR EX → AG MV MK QY QB AQ BO SV"},{"n":165,"s":"D","t":"تشفير Playfair","en":"Encrypt \"internetofeverything\" using the Playfair cipher with keyword \"CRYSTAL\".","ar":"شفّر internetofeverything بتشفير Playfair بمفتاح CRYSTAL","o":[],"ke":"GP EK LV KE MH LZ LT SC IK VN\nMatrix:\nC R Y S T\nA L B D E\nF G H I K\nM N O P Q\nU V W X Z\nIN TE RN ET OF EV ER YT HI NG","ka":"","ans":"GP EK LV KE MH LZ LT SC IK VN\nMatrix:\nC R Y S T\nA L B D E\nF G H I K\nM N O P Q\nU V W X Z\nIN TE RN ET OF EV ER YT HI NG"},{"n":166,"s":"D","t":"تشفير Playfair","en":"Encrypt \"INSTRUMENTS\" using the Playfair cipher (Key = \"MONARHY\").","ar":"شفّر INSTRUMENTS بتشفير Playfair بمفتاح MONARHY","o":[],"ke":"GA TL MZ HL RQ XA\nMatrix:\nM O N A R\nH Y B C D\nE F G I K\nL P Q S T\nU V W X Z\nIN ST RU ME NT SX","ka":"","ans":"GA TL MZ HL RQ XA\nMatrix:\nM O N A R\nH Y B C D\nE F G I K\nL P Q S T\nU V W X Z\nIN ST RU ME NT SX"},{"n":167,"s":"D","t":"تشفير Playfair","en":"Encrypt \"THIS SECRET MESSAGE IS ENCRYPTED\" using Playfair (Key = \"YOANPJZ\").","ar":"شفّر THIS SECRET MESSAGE IS ENCRYPTED بتشفير Playfair بمفتاح YOANPJZ","o":[],"ke":"WE DL LK HW LY LF XP QP HF DL HY HW OY YL KP\nMatrix:\nY O A N P\nJ Z B C D\nE F G H I\nK L M Q R\nS T U V W\nTH IS SE CR ET ME SX SA GE IS EN CR YP TE DX","ka":"","ans":"WE DL LK HW LY LF XP QP HF DL HY HW OY YL KP\nMatrix:\nY O A N P\nJ Z B C D\nE F G H I\nK L M Q R\nS T U V W\nTH IS SE CR ET ME SX SA GE IS EN CR YP TE DX"},{"n":168,"s":"D","t":"تشفير Playfair","en":"Encrypt \"Hello\" with Playfair using the key \"BALLOON\".","ar":"شفّر Hello بتشفير Playfair بمفتاح BALLOON","o":[],"ke":"KC EL ON\nMatrix:\nB A L O N\nC D E F G\nH I K M P\nQ R S T U\nV W X Y Z\nHE LX LO","ka":"","ans":"KC EL ON\nMatrix:\nB A L O N\nC D E F G\nH I K M P\nQ R S T U\nV W X Y Z\nHE LX LO"},{"n":169,"s":"D","t":"تشفير Playfair","en":"Encrypt \"ACT\" with the key \"GYBNQKURP\" using PolyGram (Hill Cipher).","ar":"شفّر ACT بمفتاح GYBNQKURP باستخدام Hill Cipher","o":[],"ke":"POH\nKey matrix:\n[6 24 1]\n[13 16 10]\n[20 17 15]\nPlain: A=0, C=2, T=19 → result (15, 14, 7) = P, O, H","ka":"","ans":"POH\nKey matrix:\n[6 24 1]\n[13 16 10]\n[20 17 15]\nPlain: A=0, C=2, T=19 → result (15, 14, 7) = P, O, H"},{"n":170,"s":"D","t":"مسائل مركّبة وأساسيات","en":"Multi-layer: Encrypt \"ACE\" with Atbash, then shift the result by Caesar Key = 1.","ar":"تشفير مركّب: شفّر ACE بـ Atbash 1، وبعدين زح الناتج بتشفير قيصر بمفتاح.","o":[],"ke":"AYW\nACE → Atbash → ZXV → Caesar +1 → AYW","ka":"","ans":"AYW\nACE → Atbash → ZXV → Caesar +1 → AYW"},{"n":171,"s":"D","t":"مسائل مركّبة وأساسيات","en":"If A = 0 and B = 1, what is the value of \"C\"?","ar":"0 لو A = 1 و B =، قيمة الحرف C كام؟","o":[],"ke":"2","ka":"","ans":"2"},{"n":172,"s":"E","t":"التعريفات","en":"Define: Firewall.","ar":"عرّف: الجدار الناري (Firewall)","o":[],"ke":"A network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules.","ka":"نظام أمن للشبكة بيراقب ويتحكم في حركة المرور الداخلة والخارجة بناءً على قواعد أمنية محددة مسبقًا.","ans":"A network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules."},{"n":173,"s":"E","t":"التعريفات","en":"Define: Information Security Elements.","ar":"عرّف: عناصر أمن المعلومات.","o":[],"ke":"They are the core principles of security, often referred to as the CIA Triad: Confidentiality, Integrity, and Availability.","ka":"هي المبادئ الأساسية للأمن، ومعروفة باسم مثلث CIA: السرية والسلامة والتوافر.","ans":"They are the core principles of security, often referred to as the CIA Triad: Confidentiality, Integrity, and Availability."},{"n":174,"s":"E","t":"التعريفات","en":"Define: Cipher Text.","ar":"عرّف: النص المشفّر (Cipher Text)","o":[],"ke":"The coded message; the transformed message that is unreadable without decryption.","ka":"الرسالة المشفّرة، يعني الرسالة بعد التحويل واللي مابتتقريش من غير فك التشفير.","ans":"The coded message; the transformed message that is unreadable without decryption."},{"n":175,"s":"E","t":"التعريفات","en":"Define: Exploit.","ar":"عرّف: الاستغلال (Exploit)","o":[],"ke":"A code or command that takes advantage of a software or system vulnerability.","ka":"كود أو أمر بيستغل ثغرة في البرنامج أو النظام.","ans":"A code or command that takes advantage of a software or system vulnerability."},{"n":176,"s":"E","t":"التعريفات","en":"Define: Patch.","ar":"عرّف: الترقيع (Patch)","o":[],"ke":"A set of changes to a system program or its supporting data designed to update or fix it.","ka":"مجموعة تغييرات في برنامج النظام أو البيانات اللي بتدعمه، معمولة عشان تحدّثه أو تصلّحه.","ans":"A set of changes to a system program or its supporting data designed to update or fix it."},{"n":177,"s":"E","t":"التعريفات","en":"Define: Key.","ar":"عرّف: المفتاح (Key)","o":[],"ke":"Information used in the cipher that is known only to the sender and the receiver.","ka":"معلومات بتستخدم في التشفير ومعروفة للمرسل والمستقبل بس.","ans":"Information used in the cipher that is known only to the sender and the receiver."},{"n":178,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"State the three main classical methods of Encryption.","ar":"اذكر الطرق الثلاثة الكلاسيكية الرئيسية للتشفير.","o":[],"ke":"1. Substitution Cipher\n2. Transposition Cipher\n3. XOR","ka":"1. تشفير الاستبدال\nإعادة الترتيب2 تشفير التبديل ().","ans":"1. Substitution Cipher\n2. Transposition Cipher\n3. XOR"},{"n":179,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"Explain the kinds of Substitution Cipher.","ar":"اشرح أنواع تشفير الاستبدال.","o":[],"ke":"• Mono-alphabetic: Affine, Caesar, ROT13, Atbash, Additive, Multiplicative\n• Poly-alphabetic: Simple Vigenere, Full Vigenere\n• PolyGram: Play Fair, Hill Cipher","ka":"• أحادي الأبجدية Affine و Caesar 13 و ROT و Atbash و Additive و Multiplicative\n• متعدد الأبجدية Simple Vigenere و Full Vigenere\n• متعدد الحروف Play Fair و Hill Cipher","ans":"• Mono-alphabetic: Affine, Caesar, ROT13, Atbash, Additive, Multiplicative\n• Poly-alphabetic: Simple Vigenere, Full Vigenere\n• PolyGram: Play Fair, Hill Cipher"},{"n":180,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"List 5 types of malware.","ar":"أنواع من البرمجيات الخبيثة5 اذكر.","o":[],"ke":"Adware, Ransomware, Rootkits, Spyware, Worms.","ka":"إعلانات خبيثة Adware، فدية Ransomware، روت كيتس Rootkits، تجسس Spyware، ديدان Worms","ans":"Adware, Ransomware, Rootkits, Spyware, Worms."},{"n":181,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"What are the Firewall types?","ar":"إيه أنواع الجدران النارية؟","o":[],"ke":"Network layer firewall, Transport layer firewall, Application layer firewall, Context Aware Application, Proxy server, Reverse proxy server, NAT firewall, Host-based firewall.","ka":"جدار طبقة الشبكة، وجدار طبقة النقل، وجدار طبقة التطبيقات، وتطبيق واعي بالسياق، وسيرفر بروكسي، وبروكسي عكسي، وجدار NAT، وجدار على مستوى الجهاز نفسه.","ans":"Network layer firewall, Transport layer firewall, Application layer firewall, Context Aware Application, Proxy server, Reverse proxy server, NAT firewall, Host-based firewall."},{"n":182,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"What are the Security Services?","ar":"إيه هي الخدمات الأمنية؟","o":[],"ke":"Availability, Authentication, Access Control, Data Confidentiality, Data Integrity, Non-Repudiation.","ka":"التوافر، والتحقق من الهوية، والتحكم في الوصول، وسرية البيانات، وسلامة البيانات، وعدم الإنكار.","ans":"Availability, Authentication, Access Control, Data Confidentiality, Data Integrity, Non-Repudiation."},{"n":183,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"What are the Security Attacks (Categories)?","ar":"إيه هي فئات الهجمات الأمنية؟","o":[],"ke":"Interruption, Interception, Modification, Fabrication.","ka":"التعطيل، والاعتراض، والتعديل، والتلفيق.","ans":"Interruption, Interception, Modification, Fabrication."},{"n":184,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"Explain the CIA triad.","ar":"اشرح مثلث CIA","o":[],"ke":"Confidentiality: secrecy.\nIntegrity: accuracy.\nAvailability: accessibility.","ka":"السرية: إن البيانات تفضل سرية.\nالسلامة: إن البيانات تفضل دقيقة وصحيحة.\nالتوافر: إن البيانات والخدمة متاحين وقت الحاجة.","ans":"Confidentiality: secrecy.\nIntegrity: accuracy.\nAvailability: accessibility."},{"n":185,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"Mono-alphabetic vs Polyalphabetic?","ar":"إيه الفرق بين أحادي الأبجدية ومتعدد الأبجدية؟","o":[],"ke":"Mono: 1-to-1 mapping (easier to hack).\nPoly: 1-to-Many mapping (harder to hack).","ka":"الأحادي: كل حرف ليه مقابل واحد ثابت (أسهل في الاختراق) المتعدد: الحرف ليه أكتر من مقابل حسب المفتاح (أصعب في الاختراق)","ans":"Mono: 1-to-1 mapping (easier to hack).\nPoly: 1-to-Many mapping (harder to hack)."},{"n":186,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"Passive vs Active attacks?","ar":"إيه الفرق بين الهجمات السلبية والنشطة؟","o":[],"ke":"Passive: monitoring only (eavesdropping).\nActive: modifying data (DoS, Replay).","ka":"السلبية: مراقبة بس من غير تغيير (تنصّت) النشطة: تغيير في البيانات (حجب خدمة، إعادة إرسال)","ans":"Passive: monitoring only (eavesdropping).\nActive: modifying data (DoS, Replay)."},{"n":187,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"What is Cyberwarfare?","ar":"إيه هي الحرب السيبرانية؟","o":[],"ke":"Politically motivated internet attacks to disrupt or damage another country's infrastructure.","ka":"هجمات على الإنترنت بدافع سياسي عشان تعطّل أو تدمّر البنية التحتية لدولة تانية.","ans":"Politically motivated internet attacks to disrupt or damage another country's infrastructure."},{"n":188,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"Explain Exploitation and Protection.","ar":"اشرح الاستغلال والحماية.","o":[],"ke":"Mechanism: Vulnerability → Exploit → Payload.\nProtection: Firewalls, Antivirus, Patching, Strong Passwords.","ka":"الآلية: ثغرة ← استغلال ← حمولة (Payload) الحماية: جدران نارية، ومضاد فيروسات، وترقيع التحديثات، وباسوردات قوية.","ans":"Mechanism: Vulnerability → Exploit → Payload.\nProtection: Firewalls, Antivirus, Patching, Strong Passwords."},{"n":189,"s":"E","t":"مفاهيم وأسئلة قصيرة","en":"What are the functions of Antivirus software?","ar":"إيه وظايف مضاد الفيروسات؟","o":[],"ke":"Scanning files, real-time monitoring, quarantine, removing malware.","ka":"فحص الملفات، والمراقبة اللحظية، والحجر (العزل)، وإزالة البرمجيات الخبيثة.","ans":"Scanning files, real-time monitoring, quarantine, removing malware."},{"n":190,"s":"E","t":"التهديدات والمخترقون","en":"List 3 symptoms of a malware infection.","ar":"أعراض لعدوى البرمجيات الخبيثة3 اذكر.","o":[],"ke":"Slow performance, sudden crashes, pop-up ads, or unauthorized files.","ka":"بطء في الأداء، وانهيار مفاجئ للجهاز، وإعلانات منبثقة، أو ملفات غريبة مش بتاعتك.","ans":"Slow performance, sudden crashes, pop-up ads, or unauthorized files."},{"n":191,"s":"E","t":"التهديدات والمخترقون","en":"What is a \"State-sponsored hacker\"?","ar":"إيه هو الهاكر المدعوم من دولة؟","o":[],"ke":"A hacker funded by a country to conduct espionage or digital attacks.","ka":"هاكر بتموّله دولة عشان يعمل تجسس أو هجمات إلكترونية.","ans":"A hacker funded by a country to conduct espionage or digital attacks."},{"n":192,"s":"E","t":"التهديدات والمخترقون","en":"How can an employee accidentally invite malware?","ar":"إزاي الموظف ممكن يجيب برمجيات خبيثة لنفسه من غير ما يقصد؟","o":[],"ke":"By clicking on malicious links in emails or visiting infected websites.","ka":"لما يدوس على لينك خبيث في إيميل أو يفتح موقع مصاب.","ans":"By clicking on malicious links in emails or visiting infected websites."},{"n":193,"s":"E","t":"التهديدات والمخترقون","en":"What is a \"Breach\"?","ar":"إيه هو الاختراق (Breach)؟","o":[],"ke":"When a malicious actor succeeds in gaining unauthorized access to protected systems/data.","ka":"لما حد خبيث ينجح إنه يوصل لأنظمة أو بيانات محمية من غير إذن.","ans":"When a malicious actor succeeds in gaining unauthorized access to protected systems/data."},{"n":194,"s":"E","t":"التهديدات والمخترقون","en":"Discuss the ethical dilemmas of \"Gray Hat\" hacking.","ar":"ناقش المشاكل الأخلاقية في هاكرز القبعة الرمادي.","o":[],"ke":"They hack without permission (illegal) but often claim to have good intentions (moral).","ka":"بيخترقوا من غير إذن (وده غير قانوني)، بس في نفس الوقت بيدّعوا إن نيتهم كويسة (وده الجانب الأخلاقي)","ans":"They hack without permission (illegal) but often claim to have good intentions (moral)."},{"n":196,"s":"E","t":"التهديدات والمخترقون","en":"What are the risks of mishandling confidential data by employees?","ar":"إيه مخاطر إن الموظفين يتعاملوا مع البيانات السرية بشكل غلط؟","o":[],"ke":"Data theft, server damage, and accidentally inviting malware via infected USBs.","ka":"سرقة البيانات، وتلف السيرفر، وسحب برمجيات خبيثة بالغلط عن طريق فلاشات مصابة.","ans":"Data theft, server damage, and accidentally inviting malware via infected USBs."},{"n":197,"s":"E","t":"التهديدات والمخترقون","en":"Analyze how dependence on technology creates \"Cyber Vulnerability\".","ar":"حلّل إزاي الاعتماد على التكنولوجيا بيخلق ثغرات سيبرانية.","o":[],"ke":"Critical systems become attractive targets for large-scale disruption.","ka":"الأنظمة الحيوية بتبقى هدف مغري لحدوث تعطيل على نطاق واسع، فكل ما نعتمد عليها أكتر كل ما الثغرة تبقى أخطر.","ans":"Critical systems become attractive targets for large-scale disruption."},{"n":198,"s":"E","t":"التهديدات والمخترقون","en":"Discuss the impact of \"Cyber warfare\" on digital life.","ar":"ناقش تأثير الحرب السيبرانية على الحياة الرقمية.","o":[],"ke":"Disruption of digital life, espionage, and potential damage to national infrastructure.","ka":"تعطيل الحياة الرقمية، وتجسس، واحتمال إلحاق ضرر بالبنية التحتية للدولة.","ans":"Disruption of digital life, espionage, and potential damage to national infrastructure."},{"n":199,"s":"E","t":"التشفير","en":"Define \"Cryptanalysis\".","ar":"عرّف تحليل الشفرات (Cryptanalysis)","o":[],"ke":"The study of principles/methods of breaking codes without knowing the key.","ka":"دراسة المبادئ والطرق اللي بنكسر بيها الشفرات من غير ما نعرف المفتاح.","ans":"The study of principles/methods of breaking codes without knowing the key."},{"n":200,"s":"E","t":"التشفير","en":"What is the role of a \"Secret Key\"?","ar":"إيه دور المفتاح السري؟","o":[],"ke":"To provide the specific information used by the cipher to transform plaintext to ciphertext.","ka":"بيوفّر المعلومة المعينة اللي التشفير بيستخدمها عشان يحوّل النص الأصلي للنص المشفّر.","ans":"To provide the specific information used by the cipher to transform plaintext to ciphertext."},{"n":201,"s":"E","t":"التشفير","en":"Compare between \"Vulnerability\" and \"Exploit\".","ar":"قارن بين الثغرة والاستغلال.","o":[],"ke":"Vulnerability is a weakness; Exploit is the tool/code used to attack that weakness.","ka":"الثغرة نقطة ضعف، والاستغلال هو الأداة أو الكود اللي بيهاجم نقطة الضعف دي.","ans":"Vulnerability is a weakness; Exploit is the tool/code used to attack that weakness."},{"n":202,"s":"E","t":"التشفير","en":"Why is the Vigenere Cipher stronger than Caesar?","ar":"ليه تشفير فيجنير أقوى من قيصر؟","o":[],"ke":"It uses multiple substitution rules (polyalphabetic) which hides letter frequency patterns.","ka":"لأنه بيستخدم أكتر من قاعدة استبدال (متعدد الأبجدية)، وده بيخفي أنماط تكرار الحروف.","ans":"It uses multiple substitution rules (polyalphabetic) which hides letter frequency patterns."},{"n":203,"s":"E","t":"التشفير","en":"Explain the concept of \"Polyalphabetic Substitution\".","ar":"اشرح مفهوم الاستبدال متعدد الأبجدية.","o":[],"ke":"Using a set of related monoalphabetic substitution rules determined by a key.","ka":"استخدام مجموعة من قواعد الاستبدال الأحادية المرتبطة ببعضها، والمفتاح هو اللي بيحدد القاعدة المستخدمة.","ans":"Using a set of related monoalphabetic substitution rules determined by a key."},{"n":204,"s":"E","t":"التشفير","en":"Explain why ROT13 is considered a weak encryption.","ar":"13 اشرح ليه ROT بيتعتبر تشفير ضعيف.","o":[],"ke":"It provides virtually no security and the algorithm is widely known and easily reversed.","ka":"لأنه ما بيوفّرش أمان حقيقي، وخوارزميته معروفة للكل وسهل جدًا ترجعها بالعكس.","ans":"It provides virtually no security and the algorithm is widely known and easily reversed."},{"n":205,"s":"E","t":"التشفير","en":"Compare \"Monoalphabetic\" and \"Polyalphabetic\" security levels.","ar":"قارن بين مستوى أمان التشفير الأحادي والمتعدد الأبجدية.","o":[],"ke":"Monoalphabetic uses one rule (weak); Polyalphabetic uses multiple rules (stronger).","ka":"الأحادي بيستخدم قاعدة واحدة (ضعيف)، والمتعدد بيستخدم قواعد كتير (أقوى)","ans":"Monoalphabetic uses one rule (weak); Polyalphabetic uses multiple rules (stronger)."},{"n":206,"s":"E","t":"التشفير","en":"Explain the relation between \"Cryptography\" and the CIA triad.","ar":"اشرح العلاقة بين التشفير ومثلث CIA","o":[],"ke":"Cryptography is a primary tool for achieving Confidentiality (encryption) and Integrity (hashing).","ka":"التشفير أداة أساسية لتحقيق السرية (عن طريق التشفير نفسه) والسلامة (عن طريق الهاش)","ans":"Cryptography is a primary tool for achieving Confidentiality (encryption) and Integrity (hashing)."},{"n":207,"s":"E","t":"التشفير","en":"How can a \"Patch\" prevent an \"Exploit\"?","ar":"إزاي الترقيع Patch بيمنع الاستغلال Exploit؟","o":[],"ke":"A patch fixes the flaw (vulnerability) that the exploit was designed to target.","ka":"الباتش بيصلّح الثغرة اللي الاستغلال معمول أصلًا عشان يستهدفها.","ans":"A patch fixes the flaw (vulnerability) that the exploit was designed to target."},{"n":208,"s":"E","t":"الشبكات والبرمجيات الخبيثة","en":"Define \"Data Security\".","ar":"عرّف أمن البيانات.","o":[],"ke":"The protection of any type of stored digital information.","ka":"حماية أي نوع من المعلومات الرقمية المخزّنة.","ans":"The protection of any type of stored digital information."},{"n":209,"s":"E","t":"الشبكات والبرمجيات الخبيثة","en":"Explain the \"Recovery\" component.","ar":"اشرح عنصر التعافي Recovery","o":[],"ke":"Ensuring systems/data can be restored and operations resume after an incident.","ka":"ضمان إن الأنظمة والبيانات تقدر ترجع تاني والعمليات تكمل بعد أي حادثة.","ans":"Ensuring systems/data can be restored and operations resume after an incident."},{"n":211,"s":"E","t":"الشبكات والبرمجيات الخبيثة","en":"Explain the importance of \"System Integrity\" for a bank.","ar":"اشرح أهمية سلامة النظام لبنك.","o":[],"ke":"To ensure account balances and transaction history are never manipulated illegally.","ka":"عشان يضمن إن أرصدة الحسابات وسجل التحويلات ماحدش يقدر يتلاعب فيهم بشكل غير قانوني.","ans":"To ensure account balances and transaction history are never manipulated illegally."},{"n":212,"s":"E","t":"الشبكات والبرمجيات الخبيثة","en":"Describe the \"Response\" strategy in security.","ar":"اوصف استراتيجية الاستجابة Response في الأمن.","o":[],"ke":"Developing procedures to minimize the impact and contain security incidents.","ka":"تطوير إجراءات بتقلل أثر الحادثة الأمنية وبتحصرها عشان ما تنتشرش.","ans":"Developing procedures to minimize the impact and contain security incidents."},{"n":213,"s":"E","t":"أسئلة تحليلية ومقالية","en":"Define Cybersecurity according to your lecture.","ar":"عرّف الأمن السيبراني زي ما جه في المحاضرة.","o":[],"ke":"Protecting computer systems, networks, and data from digital threats or attacks.","ka":"حماية أنظمة الكمبيوتر والشبكات والبيانات من التهديدات أو الهجمات الرقمية.","ans":"Protecting computer systems, networks, and data from digital threats or attacks."},{"n":214,"s":"E","t":"أسئلة تحليلية ومقالية","en":"List the four components of Cybersecurity.","ar":"اذكر المكونات الأربعة للأمن السيبراني.","o":[],"ke":"Protection, Detection, Response, Recovery.","ka":"الحماية، والاكتشاف، والاستجابة، والتعافي.","ans":"Protection, Detection, Response, Recovery."},{"n":216,"s":"E","t":"أسئلة تحليلية ومقالية","en":"Why is \"Availability\" crucial for government systems?","ar":"ليه التوافر مهم جدًا للأنظمة الحكومية؟","o":[],"ke":"To ensure that critical services and data are always accessible to authorized citizens and staff.","ka":"عشان يضمن إن الخدمات والبيانات الحيوية متاحة دايمًا للمواطنين والموظفين المصرّح لهم.","ans":"To ensure that critical services and data are always accessible to authorized citizens and staff."},{"n":217,"s":"E","t":"أسئلة تحليلية ومقالية","en":"Define the term \"Asset\" in security.","ar":"عرّف مصطلح الأصل Asset في الأمن.","o":[],"ke":"Any data, device, people, or component that supports information-related activities.","ka":"أي بيانات أو جهاز أو أشخاص أو مكوّن بيدعم الأنشطة المرتبطة بالمعلومات.","ans":"Any data, device, people, or component that supports information-related activities."},{"n":218,"s":"E","t":"أسئلة تحليلية ومقالية","en":"How does \"System Integrity\" differ from \"Data Integrity\"?","ar":"إيه الفرق بين سلامة النظام وسلامة البيانات؟","o":[],"ke":"System Integrity is about the system's function; Data Integrity is about the info's accuracy.","ka":"سلامة النظام بتتكلم عن إن النظام نفسه شغال صح من غير تلاعب، وسلامة البيانات بتتكلم عن دقة المعلومات نفسها.","ans":"System Integrity is about the system's function; Data Integrity is about the info's accuracy."},{"n":219,"s":"E","t":"أسئلة تحليلية ومقالية","en":"Evaluate the role of \"Policies\" in a corporate cybersecurity strategy.","ar":"قيّم دور السياسات Policies في استراتيجية الأمن السيبراني للشركة.","o":[],"ke":"Policies provide the guidelines to achieve CIA goals and control data/system access.","ka":"السياسات بتحدد الخطوط العريضة اللي بتحقق أهداف CIA وبتحكم الوصول للبيانات والأنظمة.","ans":"Policies provide the guidelines to achieve CIA goals and control data/system access."}]</script>
+<script id="rdata" type="application/json">[{"n":2,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"\"EHR\" in medical records stands for?","why":"سجلات طبية (EHR) — مش في المنهج"},{"n":3,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"An online identity should use:","why":"الهوية الرقمية على الإنترنت — مش في المنهج"},{"n":6,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"An example of \"Education Records\" is:","why":"سجلات تعليمية — مش في المنهج"},{"n":12,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Financial records include:","why":"سجلات مالية — مش في المنهج"},{"n":15,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Employment records include:","why":"سجلات توظيف — مش في المنهج"},{"n":20,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Disciplinary reports are part of:","why":"تقارير تأديبية — مش في المنهج"},{"n":24,"s":"A","t":"المفاهيم الأساسية وأمن المعلومات","en":"Which online service's privacy cannot be protected using Tor?","why":"Tor وإخفاء الهوية — مش في المنهج"},{"n":31,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"A \"Blended Attack\" uses:","why":"Blended Attack — مش في المنهج"},{"n":49,"s":"A","t":"التهديدات والهجمات والمخترقون","en":"Which is NOT a step followed by cyber-criminals in data breaching?","why":"خطوات المجرمين في اختراق البيانات — مش في المنهج"},{"n":77,"s":"A","t":"الشبكات والجدران النارية","en":"In which layer are packet filtering firewalls implemented?","why":"طبقة عمل فلاتر الباكيت في الفايروول — مش في المنهج"},{"n":78,"s":"A","t":"الشبكات والجدران النارية","en":"ACL stands for?","why":"ACL — مش في المنهج"},{"n":195,"s":"E","t":"التهديدات والمخترقون","en":"Why are \"Blended Attacks\" more successful than simple ones?","why":"Blended Attack — مش في المنهج"},{"n":210,"s":"E","t":"الشبكات والبرمجيات الخبيثة","en":"Mention 3 types of personal records.","why":"أنواع السجلات الشخصية — مش في المنهج"},{"n":215,"s":"E","t":"أسئلة تحليلية ومقالية","en":"What is the difference between Online and Offline identity?","why":"الهوية الأونلاين مقابل الأوفلاين — مش في المنهج"}]</script>
+
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('qdata').textContent);
+var REMOVED = [];
+try{ REMOVED = JSON.parse(document.getElementById('rdata').textContent) || []; }catch(e){ REMOVED = []; }
+function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+var SEC = {A:'MCQ', B:'أكمل الفراغ', C:'صح أو خطأ', D:'تشفير', E:'مقالي'};
+var SECORDER = ['A','B','C','D','E'];
+var KEY = 'cyber219.v1';
+
+var S = load();
+function blank(){ return {answers:{}, idx:0, filter:'all', mode:'practice', done:{}}; }
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return blank();
+    var o = JSON.parse(raw);
+    if(!o || typeof o !== 'object') return blank();
+    o.answers = o.answers || {};
+    o.idx = o.idx|0;
+    o.filter = o.filter || 'all';
+    o.mode = o.mode === 'exam' ? 'exam' : 'practice';
+    o.done = (o.done && typeof o.done === 'object') ? o.done : {};
+    if(o.examDone) o.done[o.filter || 'all'] = true;
+    delete o.examDone;
+    return o;
+  }catch(e){ return blank(); }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function bySection(f){ return f==='all' ? DATA.slice() : DATA.filter(function(q){return q.s===f;}); }
+function list(){ return bySection(S.filter); }
+function rec(n){ return S.answers[n]; }
+
+/* ---------- per-section exam state ---------- */
+function isDone(f){ return S.mode === 'exam' && !!(S.done || {})[f || S.filter]; }
+function setDone(f, v){
+  S.done = S.done || {};
+  if(v) S.done[f || S.filter] = true; else delete S.done[f || S.filter];
+}
+function scopeLabel(f){ return (f === 'all') ? 'كل الأسئلة' : (SEC[f] || ''); }
+function clearScope(f){
+  f = f || S.filter;
+  var keep = {};
+  bySection(f).forEach(function(q){ keep[q.n] = 1; });
+  Object.keys(S.answers).forEach(function(n){ if(keep[n]) delete S.answers[n]; });
+  if(f === 'all'){ S.done = {}; } else { setDone(f, false); }
+}
+function newExam(f){
+  f = f || S.filter;
+  clearScope(f);
+  S.idx = 0;
+  save();
+}
+function isAnswered(r){ return !!(r && (r.p !== undefined || r.rev)); }
+
+function normTxt(s){
+  return (s||'').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670]/g,'')
+    .replace(/[.,;:!?؟،\-–—'"()\[\]]/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function compact(s){ return normTxt(s).replace(/\s+/g,''); }
+function answersFor(q){
+  var first = (q.ans||'').split('\n')[0];
+  var out = [first];
+  var m = first.match(/\(([^)]+)\)/);
+  if(m) out.push(m[1], first.replace(/\([^)]*\)/g,' '));
+  first.split(/\s*[\/,]\s*/).forEach(function(p){ if(p && p.length>2) out.push(p); });
+  return out.map(compact).filter(Boolean);
+}
+function checkText(q, val){
+  var c = compact(val);
+  if(!c) return false;
+  return answersFor(q).some(function(a){ return a === c; });
+}
+
+/* ---------- render ---------- */
+var mainEl = document.getElementById('main');
+var chipsEl = document.getElementById('chips');
+var posLabel = document.getElementById('posLabel');
+var scoreLabel = document.getElementById('scoreLabel');
+var barFill = document.getElementById('barFill');
+var modeBtn = document.getElementById('modeBtn');
+var bottom = document.getElementById('bottom');
+
+function renderChips(){
+  var defs = [['all','الكل']].concat(SECORDER.map(function(s){ return [s, SEC[s]]; }));
+  chipsEl.innerHTML = '';
+  defs.forEach(function(d){
+    var b = document.createElement('button');
+    b.className = 'chip' + (S.filter===d[0] ? ' on' : '');
+    b.textContent = d[1] + (d[0]==='all' ? ' ('+DATA.length+')' : ' ('+bySection(d[0]).length+')');
+    b.onclick = function(){
+      S.filter = d[0]; S.idx = 0; save(); renderChips(); renderQ();
+    };
+    chipsEl.appendChild(b);
+  });
+}
+
+function stats(f){
+  var l = bySection(f || S.filter), answered=0, correct=0, wrong=0, rev=0, essay=0, essayTotal=0;
+  l.forEach(function(q){
+    var r = rec(q.n);
+    if(q.s === 'E') essayTotal++;
+    if(!r) return;
+    if(q.s === 'E'){
+      if((r.txt && String(r.txt).trim()) || r.rev || r.p !== undefined){ essay++; answered++; }
+      return;
+    }
+    if(r.p !== undefined || r.rev){ answered++; }
+    if(r.ok === true) correct++;
+    else if(r.ok === false) wrong++;
+    if(r.rev) rev++;
+  });
+  return {total:l.length, answered:answered, correct:correct, wrong:wrong, rev:rev, essay:essay, essayTotal:essayTotal};
+}
+
+function renderHeader(){
+  var st = stats();
+  posLabel.textContent = scopeLabel(S.filter) + ' · سؤال ' + (S.idx+1) + ' من ' + st.total;
+  if(S.mode === 'exam' && !isDone()){
+    scoreLabel.textContent = 'اتجاوب ' + st.answered + ' من ' + st.total;
+  } else {
+    scoreLabel.textContent = 'صح ' + st.correct + ' · غلط ' + st.wrong + ' · اتجاوب ' + st.answered;
+  }
+  barFill.style.width = (st.total ? Math.round(st.answered/st.total*100) : 0) + '%';
+  modeBtn.textContent = S.mode==='exam' ? 'وضع المراجعة' : 'وضع الامتحان';
+  modeBtn.classList.toggle('on', S.mode==='exam');
+  renderActions();
+}
+
+function el(tag, cls, txt){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(txt !== undefined) e.textContent = txt;
+  return e;
+}
+
+function renderQ(){
+  var l = list();
+  mainEl.innerHTML = '';
+  if(!l.length){ mainEl.appendChild(el('div','empty','مفيش أسئلة في القسم ده.')); return; }
+  if(S.idx < 0) S.idx = 0;
+  if(S.idx > l.length-1) S.idx = l.length-1;
+  var q = l[S.idx];
+  var r = rec(q.n) || {};
+  var showFb = (S.mode === 'practice') || isDone();
+
+  var card = el('div','card');
+  var head = el('div','qhead');
+  head.appendChild(el('span','num','س ' + q.n));
+  head.appendChild(el('span','tag sec',SEC[q.s]));
+  if(q.t) head.appendChild(el('span','tag',q.t));
+  card.appendChild(head);
+
+  var en = el('p','qen'); en.dir='ltr'; en.textContent = q.en; card.appendChild(en);
+  if(q.ar){ var ar = el('p','qar'); ar.dir='rtl'; ar.textContent = q.ar; card.appendChild(ar); }
+
+  var fb = el('div','fb');
+
+  function fbv(label, value){
+    return '<div class="fbv"><span class="fbl">' + label + '</span><span class="fbx" dir="ltr">' + esc(value) + '</span></div>';
+  }
+  function showFeedback(){
+    var rr = rec(q.n) || {};
+    var done = (rr.p !== undefined || rr.rev || isDone());
+    if(q.s === 'A'){
+      var opts = card.querySelectorAll('.opt');
+      opts.forEach(function(o){
+        var k = o.getAttribute('data-k');
+        o.classList.remove('sel','ok','no');
+        if(done){
+          if(rr.p === k) o.classList.add(k === q.ans ? 'ok' : 'no');
+          if(k === q.ans) o.classList.add('ok');
+          o.disabled = true;
+        } else if(rr.p === k){
+          o.classList.add('sel');
+        }
+      });
+      if(!done){ fb.className = 'fb'; fb.innerHTML = ''; return; }
+      var txt = q.ans + ') ' + correctOptText(q);
+      if(rr.p !== undefined && rr.ok){
+        fb.className = 'fb ok show';
+        fb.innerHTML = '<div class="fbt">صح ✓</div>';
+      } else if(rr.p !== undefined){
+        fb.className = 'fb no show';
+        fb.innerHTML = '<div class="fbt">غلط ✗</div>' + fbv('الإجابة الصحيحة', txt);
+      } else {
+        fb.className = 'fb rev show';
+        fb.innerHTML = '<div class="fbt">الإجابة الصحيحة</div>' + fbv('', txt);
+      }
+    } else if(q.s === 'C'){
+      card.querySelectorAll('[data-tf]').forEach(function(b){
+        var v = b.getAttribute('data-tf');
+        b.classList.remove('sel','ok','no');
+        if(done){
+          if(rr.p === v) b.classList.add(v === q.ans ? 'ok' : 'no');
+          if(v === q.ans) b.classList.add('ok');
+          b.disabled = true;
+        } else if(rr.p === v){
+          b.classList.add('sel');
+        }
+      });
+      if(!done){ fb.className = 'fb'; fb.innerHTML = ''; return; }
+      var extra = q.ke.split('\n').slice(1).join('\n');
+      var valAr = (q.ans === 'True' ? 'صح (True)' : 'خطأ (False)');
+      var title = (rr.p !== undefined) ? (rr.ok ? 'صح ✓' : 'غلط ✗') : 'الإجابة';
+      var cls = (rr.p !== undefined) ? (rr.ok ? 'ok' : 'no') : 'rev';
+      fb.className = 'fb ' + cls + ' show';
+      fb.innerHTML = '<div class="fbt">' + title + '</div>' + fbv('', valAr)
+        + (extra ? '<pre>' + esc(extra) + '</pre>' : '')
+        + (q.ka ? '<div class="arans">' + esc(q.ka) + '</div>' : '');
+    } else {
+      var inp = card.querySelector('.answer-input');
+      var chk = card.querySelector('.check-btn');
+      var lines = q.ans.split('\n');
+      var mainAns = lines[0], rest = lines.slice(1).join('\n');
+      if(inp) inp.disabled = done;
+      if(chk){
+        chk.disabled = done;
+        if(rr.p !== undefined && S.mode === 'exam' && !isDone()){ chk.textContent = 'اتسجلت'; }
+      }
+      if(!done){ fb.className = 'fb'; fb.innerHTML = ''; return; }
+      var model = fbv('', mainAns)
+        + (rest ? '<pre>' + esc(rest) + '</pre>' : '')
+        + (q.ka ? '<div class="arans">' + esc(q.ka) + '</div>' : '');
+      if(q.s === 'E'){
+        fb.className = 'fb rev show';
+        fb.innerHTML = '<div class="fbt">الإجابة النموذجية</div>' + model;
+      } else if(rr.p !== undefined){
+        fb.className = 'fb ' + (rr.ok ? 'ok' : 'no') + ' show';
+        fb.innerHTML = '<div class="fbt">' + (rr.ok ? 'صح ✓' : 'مش مطابق للإجابة النموذجية') + '</div>' + model;
+      } else {
+        fb.className = 'fb rev show';
+        fb.innerHTML = '<div class="fbt">الإجابة</div>' + model;
+      }
+    }
+  }
+
+  if(q.s === 'A'){
+    var box = el('div','opts');
+    q.o.forEach(function(o){
+      var b = el('button','opt');
+      b.setAttribute('data-k', o[0]);
+      b.appendChild(el('span','ol',o[0]));
+      var t = el('span','ot', o[1]); t.dir='ltr'; b.appendChild(t);
+      if(r.p === o[0]) b.classList.add('sel');
+      b.onclick = function(){
+        if(isDone()) return;
+        S.answers[q.n] = {p:o[0], ok:(o[0]===q.ans)};
+        save(); renderQ(); renderHeader();
+      };
+      box.appendChild(b);
+    });
+    card.appendChild(box);
+  } else if(q.s === 'C'){
+    var tf = el('div','opts');
+    [['True','صح'],['False','خطأ']].forEach(function(pair){
+      var b = el('button','opt');
+      b.setAttribute('data-tf', pair[0]);
+      b.appendChild(el('span','ol', pair[0]==='True'?'T':'F'));
+      var t = el('span','ot', pair[1]); t.dir='rtl'; b.appendChild(t);
+      if(r.p === pair[0]) b.classList.add('sel');
+      b.onclick = function(){
+        if(isDone()) return;
+        S.answers[q.n] = {p:pair[0], ok:(pair[0]===q.ans)};
+        save(); renderQ(); renderHeader();
+      };
+      tf.appendChild(b);
+    });
+    card.appendChild(tf);
+  } else {
+    var wrap = el('div');
+    if(q.s === 'E'){
+      var ta = el('textarea','answer-input');
+      ta.placeholder = 'اكتب إجابتك هنا…';
+      ta.value = (r.txt || '');
+      ta.oninput = function(){ S.answers[q.n] = Object.assign({}, S.answers[q.n], {txt: ta.value}); save(); renderHeader(); };
+      wrap.appendChild(ta);
+      var row = el('div','mini');
+      var b1 = el('button','btn primary','شوف الإجابة النموذجية');
+      b1.onclick = function(){
+        var cur = S.answers[q.n] || {};
+        S.answers[q.n] = Object.assign({}, cur, {rev:true});
+        if(!cur.ok && cur.p === undefined) S.answers[q.n].ok = undefined;
+        save(); renderQ(); renderHeader();
+      };
+      row.appendChild(b1);
+      wrap.appendChild(row);
+      wrap.appendChild(el('div','hint','السؤال ده مقالي — مفيش تصحيح آلي، قارن إجابتك بالنموذج.'));
+    } else {
+      var inp = el('input','answer-input');
+      inp.type = 'text';
+      inp.setAttribute('autocomplete','off');
+      inp.setAttribute('autocapitalize','off');
+      inp.setAttribute('spellcheck','false');
+      inp.placeholder = q.s === 'D' ? 'اكتب الناتج…' : 'اكتب الكلمة الناقصة…';
+      inp.value = (r.txt || '');
+      inp.oninput = function(){ S.answers[q.n] = Object.assign({}, S.answers[q.n], {txt: inp.value}); save(); renderHeader(); };
+      inp.onkeydown = function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); doCheck(); } };
+      wrap.appendChild(inp);
+      var row2 = el('div','mini');
+      var b2 = el('button','btn primary check-btn','تحقق');
+      function doCheck(){
+        var v = inp.value || '';
+        if(!v.trim()){ toast('اكتب إجابتك الأول'); return; }
+        var ok = checkText(q, v);
+        S.answers[q.n] = Object.assign({}, S.answers[q.n], {p: v, ok: ok, txt: v});
+        save(); renderQ(); renderHeader();
+      }
+      b2.onclick = doCheck;
+      row2.appendChild(b2);
+      var b3 = el('button','btn ghost','وريني الإجابة');
+      b3.onclick = function(){
+        S.answers[q.n] = Object.assign({}, S.answers[q.n], {rev:true});
+        save(); renderQ(); renderHeader();
+      };
+      row2.appendChild(b3);
+      wrap.appendChild(row2);
+    }
+    card.appendChild(wrap);
+  }
+
+  card.appendChild(fb);
+  mainEl.appendChild(card);
+  if(showFb) showFeedback();
+
+  document.getElementById('prevBtn').disabled = (S.idx === 0);
+  document.getElementById('nextBtn').disabled = (S.idx >= l.length-1);
+  document.getElementById('revealBtn').style.display = (S.mode === 'exam' && !isDone()) ? 'none' : '';
+  renderHeader();
+}
+
+function correctOptText(q){
+  for(var i=0;i<q.o.length;i++){ if(q.o[i][0] === q.ans) return q.o[i][1]; }
+  return '';
+}
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+var toastTimer;
+function toast(msg){
+  var t = document.getElementById('toast');
+  var span = t.querySelector('span');
+  span.textContent = msg; span.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ span.classList.remove('show'); }, 1600);
+}
+
+/* ---------- navigation ---------- */
+document.getElementById('prevBtn').onclick = function(){ if(S.idx>0){ S.idx--; save(); renderQ(); window.scrollTo(0,0); } };
+document.getElementById('nextBtn').onclick = function(){ var l=list(); if(S.idx<l.length-1){ S.idx++; save(); renderQ(); window.scrollTo(0,0); } };
+document.getElementById('revealBtn').onclick = function(){
+  var l = list(); if(!l.length) return;
+  var q = l[S.idx];
+  var cur = S.answers[q.n] || {};
+  if(cur.p !== undefined){ toast('انت جاوبت خلاص'); return; }
+  S.answers[q.n] = Object.assign({}, cur, {rev:true});
+  save(); renderQ(); renderHeader();
+};
+
+/* ---------- grid ---------- */
+document.getElementById('gridBtn').onclick = function(){ renderNums(); openSheet('gridSheet'); };
+function openSheet(id){ document.getElementById(id).classList.add('open'); }
+document.querySelectorAll('[data-close]').forEach(function(b){
+  b.onclick = function(){ document.getElementById(b.getAttribute('data-close')).classList.remove('open'); };
+});
+function renderNums(){
+  var box = document.getElementById('nums');
+  document.getElementById('gridTitle').textContent = 'الأسئلة — ' + scopeLabel(S.filter);
+  box.innerHTML = '';
+  list().forEach(function(q, i){
+    var r = rec(q.n) || {};
+    var b = el('button', '', String(q.n));
+    if(r.ok === true) b.classList.add('ok');
+    else if(r.ok === false) b.classList.add('no');
+    else if(r.rev) b.classList.add('rev');
+    if(i === S.idx) b.classList.add('cur');
+    b.onclick = function(){
+      S.idx = i; save(); document.getElementById('gridSheet').classList.remove('open');
+      renderQ(); window.scrollTo(0,0);
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- mode ---------- */
+modeBtn.onclick = function(){
+  if(S.mode === 'practice'){
+    var has = bySection(S.filter).some(function(q){ return S.answers[q.n]; });
+    if(has && !confirm('وضع الامتحان بيبدأ من الأول ويصفّر إجابات ' + scopeLabel(S.filter) + '. نكمل؟')) return;
+    S.mode = 'exam';
+    clearScope(S.filter);
+    S.idx = 0;
+    save(); renderChips(); renderQ(); toast('وضع الامتحان — كل قسم امتحان لوحده');
+  } else {
+    S.mode = 'practice';
+    save(); renderChips(); renderQ(); toast('وضع المراجعة — التصحيح فوري');
+  }
+};
+
+function finishExam(){
+  var st = stats();
+  var scope = scopeLabel(S.filter);
+  if(st.answered === 0){
+    if(!confirm('مفيش أي إجابة في ' + scope + '. تحسب النتيجة صفر؟')) return;
+  } else if(st.answered < st.total){
+    if(!confirm('لسه فيه ' + (st.total-st.answered) + ' سؤال مش متجاوب في ' + scope + '. تسلّم امتحان ' + scope + ' كده؟')) return;
+  }
+  setDone(S.filter, true); save(); renderResult(); openSheet('resultSheet'); renderQ();
+}
+
+function renderResult(){
+  var f = S.filter, st = stats(f), l = bySection(f);
+  var pct = st.total ? Math.round(st.correct/st.total*100) : 0;
+  var body = document.getElementById('resultBody');
+  document.getElementById('resultTitle').textContent = 'النتيجة — ' + scopeLabel(f);
+  var gradable = st.total - st.essayTotal;
+  var html;
+  if(gradable === 0){
+    html = '<div class="scorecard">'
+      + '<div class="big">' + st.essay + ' / ' + st.total + '</div>'
+      + '<div class="pct">متجاوب من ' + st.total + '</div>'
+      + '<div class="rows">'
+      + '<span><b style="color:var(--muted)">' + (st.total - st.essay) + '</b>متجاوبش</span>'
+      + '</div>'
+      + '<div class="pct" style="font-size:12.5px;margin-top:10px">أسئلة مقالية — مفيش تصحيح آلي، قارن إجاباتك بالنموذج</div>'
+      + '</div>';
+  } else {
+    html = '<div class="scorecard">'
+      + '<div class="big">' + st.correct + ' / ' + st.total + '</div>'
+      + '<div class="pct">' + pct + '% صح</div>'
+      + '<div class="rows">'
+      + '<span><b style="color:var(--ok)">' + st.correct + '</b>صح</span>'
+      + '<span><b style="color:var(--no)">' + st.wrong + '</b>غلط</span>'
+      + '<span><b style="color:var(--muted)">' + (st.total - st.answered) + '</b>متجاوبش</span>'
+      + (st.essayTotal ? '<span><b style="color:var(--muted)">' + st.essay + '</b>مقالي</span>' : '')
+      + '</div></div>';
+  }
+  if(f === 'all'){
+    html += '<div class="scorecard" style="text-align:start">';
+    SECORDER.forEach(function(s){
+      var qs = l.filter(function(q){ return q.s === s; });
+      if(!qs.length) return;
+      var isEssay = (s === 'E');
+      var c = isEssay
+        ? qs.filter(function(q){ var r = rec(q.n); return r && ((r.txt && String(r.txt).trim()) || r.rev || r.p !== undefined); }).length
+        : qs.filter(function(q){ var r = rec(q.n); return r && r.ok === true; }).length;
+      var dn = !!(S.done || {})[s];
+      html += '<div class="secrow"><span class="tag sec">'+SEC[s]+'</span>'
+        + (isEssay ? '<span style="font-size:11px;color:var(--muted)">بدون تصحيح آلي</span>' : '')
+        + '<span class="grow"></span><b>'+c+' / '+qs.length+'</b>'
+        + '<span style="font-size:11px;color:var(--muted)">'+(dn?'خلّص':'—')+'</span></div>';
+    });
+    html += '</div>';
+  }
+  html += '<div class="mini" style="margin-bottom:14px">'
+    + '<button class="btn primary" id="againBtn">امتحان جديد — ' + scopeLabel(f) + '</button>'
+    + '<button class="btn" id="reviewBtn">راجع الأسئلة</button>'
+    + '</div>';
+  html += '<div class="revlist">';
+  l.forEach(function(q){
+    var r = rec(q.n) || {};
+    var isEssayQ = (q.s === 'E');
+    var essayDone = isEssayQ && r && ((r.txt && String(r.txt).trim()) || r.rev || r.p !== undefined);
+    var cls = r.ok===true ? 'ok' : (r.ok===false ? 'no' : 'sk');
+    var mark = r.ok===true ? '✓' : (r.ok===false ? '✗' : (essayDone ? '✎' : '·'));
+    html += '<button class="revitem '+cls+'" data-n="'+q.n+'"><span class="rn">'+q.n+'</span>'
+      + '<span class="rt">'+esc(q.en)+'</span><span class="rs">'+mark+'</span></button>';
+  });
+  html += '</div>';
+  body.innerHTML = html;
+  body.querySelectorAll('.revitem').forEach(function(b){
+    b.onclick = function(){
+      var n = +b.getAttribute('data-n');
+      var idx = list().findIndex(function(q){ return q.n === n; });
+      if(idx >= 0){ S.idx = idx; save(); }
+      document.getElementById('resultSheet').classList.remove('open');
+      renderQ(); window.scrollTo(0,0);
+    };
+  });
+  var ag = body.querySelector('#againBtn');
+  if(ag) ag.onclick = function(){
+    newExam(f);
+    document.getElementById('resultSheet').classList.remove('open');
+    renderChips(); renderQ(); window.scrollTo(0,0);
+    toast('امتحان جديد — ' + scopeLabel(f));
+  };
+  var rv = body.querySelector('#reviewBtn');
+  if(rv) rv.onclick = function(){
+    document.getElementById('resultSheet').classList.remove('open');
+    renderQ(); window.scrollTo(0,0);
+  };
+}
+
+/* ---------- top action row: per-section exam controls + global reset ---------- */
+function renderActions(){
+  var exam = (S.mode === 'exam'), done = isDone();
+  document.getElementById('newExamBtn').classList.toggle('hide', !(exam || S.filter !== 'all'));
+  document.getElementById('finishTopBtn').classList.toggle('hide', !(exam && !done));
+  document.getElementById('resultTopBtn').classList.toggle('hide', !(exam && done));
+}
+
+document.getElementById('newExamBtn').onclick = function(){
+  var f = S.filter;
+  var has = bySection(f).some(function(q){ return S.answers[q.n]; });
+  if(has && !confirm('هيبدأ امتحان جديد لـ ' + scopeLabel(f) + ' ويمسح إجاباته الحالية. نكمل؟')) return;
+  newExam(f);
+  renderChips(); renderQ(); window.scrollTo(0,0);
+  toast('امتحان جديد — ' + scopeLabel(f));
+};
+
+document.getElementById('finishTopBtn').onclick = function(){ finishExam(); };
+document.getElementById('resultTopBtn').onclick = function(){ renderResult(); openSheet('resultSheet'); };
+
+document.getElementById('resetBtn').onclick = function(){
+  var n = Object.keys(S.answers).length;
+  var msg = n
+    ? 'هتمسح كل الإجابات (' + n + ' سؤال) في كل الأقسام وتبدأ من الأول. نكمل؟'
+    : 'هتبدأ من الأول وتصفّر كل حاجة. نكمل؟';
+  if(!confirm(msg)) return;
+  S.answers = {}; S.done = {}; S.idx = 0;
+  save();
+  document.getElementById('gridSheet').classList.remove('open');
+  document.getElementById('resultSheet').classList.remove('open');
+  renderChips(); renderQ(); window.scrollTo(0,0);
+  toast('بدأنا من الأول');
+};
+
+/* ---------- header count + removed (out-of-curriculum) questions ---------- */
+(function(){
+  document.title = 'أمن المعلومات — مراجعة نهائية ' + arNum(DATA.length) + ' سؤال';
+  var sub = document.getElementById('subtitle');
+  if(sub) sub.textContent = 'أمن المعلومات · ' + DATA.length + ' سؤال';
+  var note = document.getElementById('removedNote');
+  var btn = document.getElementById('removedBtn');
+  var body = document.getElementById('removedBody');
+  if(!REMOVED.length){ note.style.display = 'none'; return; }
+  note.style.display = '';
+  btn.textContent = 'أسئلة مش من المنهج (متشالة) — ' + REMOVED.length;
+  var html = '<div class="hint" style="margin:0 0 10px">' + REMOVED.length
+    + ' سؤال اتشالوا لأن موضوعهم مش موجود في محاضرات ولا توتريالات السايبر على بوابة الكلية. مش داخلين في الامتحانات ولا في النسب.</div>';
+  REMOVED.forEach(function(r){
+    html += '<div class="rmitem"><span class="rn">' + r.n + '</span><div class="rt">' + esc(r.en)
+      + '<span class="why">' + esc(SEC[r.s] || '') + ' · ' + esc(r.why || '') + '</span></div></div>';
+  });
+  body.innerHTML = html;
+  btn.onclick = function(){ openSheet('removedSheet'); };
+})();
+
+renderChips();
+renderQ();
+})();
+</script>
+</body>
+</html>
